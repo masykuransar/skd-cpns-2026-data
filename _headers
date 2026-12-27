@@ -1,18 +1,11 @@
-# Cloudflare Pages & Netlify Headers — SKD CPNS 2026 Static Data Host
-# Mengaktifkan CORS lintas domain agar Google AI Studio / web app eksternal
-# dapat memuat manifest.json, shard JSON, dokumen .md, dan gambar WebP.
+# Cloudflare Workers Static Assets / Pages / Netlify Headers
+# Tanpa overlap rule agar Access-Control-Allow-Origin: * tidak terduplikasi!
 
 /assets/vlm/*
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
   Access-Control-Allow-Headers: Content-Type
   Cache-Control: public, max-age=31536000, immutable
-
-/data/*
-  Access-Control-Allow-Origin: *
-  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
-  Access-Control-Allow-Headers: Content-Type
-  Cache-Control: public, max-age=3600
 
 /data/*.json
   Access-Control-Allow-Origin: *
