@@ -1,0 +1,6044 @@
+{
+  "TKP-ANTIRADIKALISME": {
+    "n_soal": 471,
+    "cv_top1_s5_web250": 70.9,
+    "cv_top1_45_web250": 84.5,
+    "terms": {
+      "dan": {
+        "w": 2.6931,
+        "idf": 1.9447
+      },
+      "lalu": {
+        "w": 2.5693,
+        "idf": 3.5607
+      },
+      "serta": {
+        "w": 1.7377,
+        "idf": 5.1271
+      },
+      "mengajak": {
+        "w": 1.6667,
+        "idf": 3.8744
+      },
+      "menjelaskan": {
+        "w": 1.6577,
+        "idf": 3.7474
+      },
+      "mengingatkan": {
+        "w": 1.5884,
+        "idf": 4.0919
+      },
+      "melalui": {
+        "w": 1.5065,
+        "idf": 4.9146
+      },
+      "menegaskan": {
+        "w": 1.4759,
+        "idf": 5.5458
+      },
+      "resmi": {
+        "w": 1.3573,
+        "idf": 4.3827
+      },
+      "melibatkan": {
+        "w": 1.3563,
+        "idf": 5.8743
+      },
+      "dialog": {
+        "w": 1.3265,
+        "idf": 5.2384
+      },
+      "bukti": {
+        "w": 1.2655,
+        "idf": 4.9146
+      },
+      "bahwa": {
+        "w": 1.2436,
+        "idf": 3.4815
+      },
+      "meluruskan": {
+        "w": 1.2173,
+        "idf": 5.8203
+      },
+      "bersama": {
+        "w": 1.1616,
+        "idf": 4.2761
+      },
+      "mengajaknya": {
+        "w": 1.1284,
+        "idf": 5.5867
+      },
+      "komunikasi": {
+        "w": 1.076,
+        "idf": 6.6853
+      },
+      "pembinaan": {
+        "w": 1.0487,
+        "idf": 5.7202
+      },
+      "dan melaporkan": {
+        "w": 1.0273,
+        "idf": 5.3635
+      },
+      "menolak": {
+        "w": 1.0095,
+        "idf": 3.7949
+      },
+      "sesuai": {
+        "w": 0.9916,
+        "idf": 4.4881
+      },
+      "pemahaman": {
+        "w": 0.9909,
+        "idf": 6.5675
+      },
+      "melaporkannya": {
+        "w": 0.9781,
+        "idf": 4.9146
+      },
+      "kepada": {
+        "w": 0.968,
+        "idf": 2.8458
+      },
+      "sumber": {
+        "w": 0.9478,
+        "idf": 5.6737
+      },
+      "kebencian": {
+        "w": 0.9356,
+        "idf": 6.5675
+      },
+      "edukasi": {
+        "w": 0.9288,
+        "idf": 6.5675
+      },
+      "menasihati": {
+        "w": 0.915,
+        "idf": 5.8743
+      },
+      "tepat": {
+        "w": 0.911,
+        "idf": 6.8188
+      },
+      "mendengarkan": {
+        "w": 0.906,
+        "idf": 6.1998
+      },
+      "berdialog": {
+        "w": 0.8919,
+        "idf": 5.5458
+      },
+      "sopan": {
+        "w": 0.8879,
+        "idf": 5.3307
+      },
+      "berwenang": {
+        "w": 0.8816,
+        "idf": 5.5458
+      },
+      "intoleransi": {
+        "w": 0.8748,
+        "idf": 6.4621
+      },
+      "melaporkannya kepada": {
+        "w": 0.8563,
+        "idf": 5.2682
+      },
+      "secara": {
+        "w": 0.8426,
+        "idf": 3.6348
+      },
+      "mengarahkan": {
+        "w": 0.8358,
+        "idf": 5.7202
+      },
+      "menjelaskan bahwa": {
+        "w": 0.8346,
+        "idf": 5.4689
+      },
+      "dan melaporkannya": {
+        "w": 0.8299,
+        "idf": 5.769
+      },
+      "sekaligus": {
+        "w": 0.8188,
+        "idf": 6.1257
+      },
+      "setempat": {
+        "w": 0.8141,
+        "idf": 6.1257
+      },
+      "prinsip": {
+        "w": 0.7958,
+        "idf": 6.6853
+      },
+      "itu kepada": {
+        "w": 0.795,
+        "idf": 4.7217
+      },
+      "menyimpan": {
+        "w": 0.7924,
+        "idf": 5.5458
+      },
+      "memanggil": {
+        "w": 0.7922,
+        "idf": 6.1257
+      },
+      "seperti": {
+        "w": 0.7918,
+        "idf": 5.5458
+      },
+      "melaporkan unggahan": {
+        "w": 0.7914,
+        "idf": 6.6853
+      },
+      "konteks": {
+        "w": 0.7867,
+        "idf": 6.3668
+      },
+      "makna": {
+        "w": 0.7862,
+        "idf": 6.2798
+      },
+      "ke atasan": {
+        "w": 0.775,
+        "idf": 6.8188
+      },
+      "antara": {
+        "w": 0.7748,
+        "idf": 5.8743
+      },
+      "pengganti": {
+        "w": 0.7726,
+        "idf": 7.1553
+      },
+      "resmi dan": {
+        "w": 0.762,
+        "idf": 6.3668
+      },
+      "mendampingi": {
+        "w": 0.751,
+        "idf": 6.1998
+      },
+      "saya tidak": {
+        "w": 0.75,
+        "idf": 6.973
+      },
+      "melapor": {
+        "w": 0.7438,
+        "idf": 5.769
+      },
+      "ketua": {
+        "w": 0.7314,
+        "idf": 5.0758
+      },
+      "lanjut": {
+        "w": 0.7284,
+        "idf": 6.1998
+      },
+      "hasutan": {
+        "w": 0.7266,
+        "idf": 6.973
+      },
+      "perlindungan": {
+        "w": 0.7258,
+        "idf": 6.973
+      },
+      "mengadakan": {
+        "w": 0.7257,
+        "idf": 5.8743
+      },
+      "musyawarah": {
+        "w": 0.7215,
+        "idf": 6.5675
+      },
+      "dan segera": {
+        "w": 0.7191,
+        "idf": 6.5675
+      },
+      "menyepakati": {
+        "w": 0.7163,
+        "idf": 6.5675
+      },
+      "menyampaikan": {
+        "w": 0.7057,
+        "idf": 4.1696
+      },
+      "mengusulkan": {
+        "w": 0.6998,
+        "idf": 4.4472
+      },
+      "memperingati": {
+        "w": 0.6993,
+        "idf": 6.8188
+      },
+      "prosedur": {
+        "w": 0.6919,
+        "idf": 6.5675
+      },
+      "dan meluruskan": {
+        "w": 0.6884,
+        "idf": 7.1553
+      },
+      "tanpa": {
+        "w": 0.6881,
+        "idf": 3.4917
+      },
+      "santun": {
+        "w": 0.6792,
+        "idf": 5.9921
+      },
+      "di ruang": {
+        "w": 0.679,
+        "idf": 6.3668
+      },
+      "substansi": {
+        "w": 0.6781,
+        "idf": 7.1553
+      },
+      "tenang": {
+        "w": 0.672,
+        "idf": 5.0511
+      },
+      "mendorong": {
+        "w": 0.6718,
+        "idf": 6.0567
+      },
+      "petugas": {
+        "w": 0.6689,
+        "idf": 4.6704
+      },
+      "menegaskan bahwa": {
+        "w": 0.6672,
+        "idf": 6.4621
+      },
+      "mengundang": {
+        "w": 0.6618,
+        "idf": 5.4689
+      },
+      "menghubungi": {
+        "w": 0.6596,
+        "idf": 5.2384
+      },
+      "menyiapkan": {
+        "w": 0.6538,
+        "idf": 6.5675
+      },
+      "label": {
+        "w": 0.6516,
+        "idf": 7.1553
+      },
+      "mengajak rekan": {
+        "w": 0.6499,
+        "idf": 5.8743
+      },
+      "rw": {
+        "w": 0.6461,
+        "idf": 6.5675
+      },
+      "dan mengundang": {
+        "w": 0.6446,
+        "idf": 7.1553
+      },
+      "intervensi": {
+        "w": 0.6446,
+        "idf": 6.973
+      },
+      "bhabinkamtibmas": {
+        "w": 0.6415,
+        "idf": 6.973
+      },
+      "kerja sama": {
+        "w": 0.6407,
+        "idf": 6.3668
+      },
+      "waktu": {
+        "w": 0.6354,
+        "idf": 5.0035
+      },
+      "membangun": {
+        "w": 0.6337,
+        "idf": 7.1553
+      },
+      "verifikasi": {
+        "w": 0.6244,
+        "idf": 6.973
+      },
+      "namun": {
+        "w": 0.6233,
+        "idf": 6.8188
+      },
+      "dalam tim": {
+        "w": 0.622,
+        "idf": 6.1998
+      },
+      "simbol negara": {
+        "w": 0.6216,
+        "idf": 6.8188
+      },
+      "tanpa perlu": {
+        "w": 0.6216,
+        "idf": 6.973
+      },
+      "secara pribadi": {
+        "w": 0.6197,
+        "idf": 4.7944
+      },
+      "pihak berwenang": {
+        "w": 0.619,
+        "idf": 5.9315
+      },
+      "pedoman": {
+        "w": 0.6169,
+        "idf": 6.2798
+      },
+      "memperjelas": {
+        "w": 0.6121,
+        "idf": 7.1553
+      },
+      "yang lebih": {
+        "w": 0.6076,
+        "idf": 5.2682
+      },
+      "dan menjelaskan": {
+        "w": 0.6052,
+        "idf": 5.3974
+      },
+      "keyakinan": {
+        "w": 0.6044,
+        "idf": 5.9315
+      },
+      "tidak ikut": {
+        "w": 0.6025,
+        "idf": 4.8935
+      },
+      "mengamankan": {
+        "w": 0.6016,
+        "idf": 6.8188
+      },
+      "jaga": {
+        "w": 0.6007,
+        "idf": 6.4621
+      },
+      "asn": {
+        "w": 0.5975,
+        "idf": 6.2798
+      },
+      "sambil": {
+        "w": 0.5959,
+        "idf": 4.9146
+      },
+      "latar belakang": {
+        "w": 0.5942,
+        "idf": 6.8188
+      },
+      "latar": {
+        "w": 0.5942,
+        "idf": 6.8188
+      },
+      "umum": {
+        "w": 0.5939,
+        "idf": 5.8743
+      },
+      "tanpa menanggapi": {
+        "w": 0.5874,
+        "idf": 6.2798
+      },
+      "pengaduan": {
+        "w": 0.5873,
+        "idf": 5.5458
+      },
+      "pribadi": {
+        "w": 0.5792,
+        "idf": 4.1397
+      },
+      "tata tertib": {
+        "w": 0.5789,
+        "idf": 6.5675
+      },
+      "budaya": {
+        "w": 0.5764,
+        "idf": 6.1257
+      },
+      "menawarkan": {
+        "w": 0.5751,
+        "idf": 5.8743
+      },
+      "literasi": {
+        "w": 0.5731,
+        "idf": 6.4621
+      },
+      "dan menanyakan": {
+        "w": 0.5706,
+        "idf": 7.1553
+      },
+      "viral": {
+        "w": 0.5679,
+        "idf": 6.973
+      },
+      "sebelum memutuskan": {
+        "w": 0.5651,
+        "idf": 6.6853
+      },
+      "klarifikasi": {
+        "w": 0.565,
+        "idf": 5.8203
+      },
+      "pekerjaan": {
+        "w": 0.5633,
+        "idf": 5.8743
+      },
+      "mengingatkan anggota": {
+        "w": 0.5584,
+        "idf": 6.0567
+      },
+      "kebangsaan": {
+        "w": 0.5574,
+        "idf": 5.769
+      },
+      "hukum": {
+        "w": 0.5573,
+        "idf": 5.3974
+      },
+      "tertib": {
+        "w": 0.5533,
+        "idf": 6.1257
+      },
+      "karena": {
+        "w": -2.8966,
+        "idf": 3.1157
+      },
+      "ikut": {
+        "w": -2.0752,
+        "idf": 3.6588
+      },
+      "membiarkan": {
+        "w": -1.941,
+        "idf": 4.2874
+      },
+      "sebagai": {
+        "w": -1.5556,
+        "idf": 4.1696
+      },
+      "mendukung": {
+        "w": -1.3041,
+        "idf": 5.4689
+      },
+      "saya": {
+        "w": -1.2632,
+        "idf": 2.4404
+      },
+      "itu karena": {
+        "w": -1.1994,
+        "idf": 4.7043
+      },
+      "mencoret": {
+        "w": -1.1574,
+        "idf": 6.4621
+      },
+      "mengikuti": {
+        "w": -1.1315,
+        "idf": 4.4881
+      },
+      "agar": {
+        "w": -1.127,
+        "idf": 2.2251
+      },
+      "komunitas": {
+        "w": -1.082,
+        "idf": 4.9581
+      },
+      "merasa": {
+        "w": -1.0691,
+        "idf": 4.8729
+      },
+      "seluruh": {
+        "w": -1.0594,
+        "idf": 4.3827
+      },
+      "pendapat": {
+        "w": -1.059,
+        "idf": 5.1538
+      },
+      "isu tersebut": {
+        "w": -1.0463,
+        "idf": 6.2798
+      },
+      "menganggap": {
+        "w": -1.0414,
+        "idf": 5.9315
+      },
+      "membiarkannya": {
+        "w": -1.0368,
+        "idf": 6.1257
+      },
+      "memang": {
+        "w": -0.9981,
+        "idf": 5.8203
+      },
+      "dianggap": {
+        "w": -0.9782,
+        "idf": 4.9361
+      },
+      "berbahaya": {
+        "w": -0.9247,
+        "idf": 6.1998
+      },
+      "membiarkannya karena": {
+        "w": -0.9213,
+        "idf": 6.1998
+      },
+      "besar": {
+        "w": -0.9204,
+        "idf": 5.8743
+      },
+      "ke grup": {
+        "w": -0.9127,
+        "idf": 5.769
+      },
+      "terlihat": {
+        "w": -0.9091,
+        "idf": 6.0567
+      },
+      "menutup": {
+        "w": -0.9011,
+        "idf": 5.9315
+      },
+      "demi": {
+        "w": -0.8996,
+        "idf": 6.4621
+      },
+      "berikutnya": {
+        "w": -0.8951,
+        "idf": 5.1271
+      },
+      "isi": {
+        "w": -0.876,
+        "idf": 4.9581
+      },
+      "pembicara": {
+        "w": -0.8733,
+        "idf": 5.5458
+      },
+      "saran": {
+        "w": -0.8564,
+        "idf": 6.3668
+      },
+      "saat": {
+        "w": -0.8481,
+        "idf": 4.8135
+      },
+      "kepada pimpinan": {
+        "w": -0.8339,
+        "idf": 6.973
+      },
+      "mulai": {
+        "w": -0.8318,
+        "idf": 6.6853
+      },
+      "bergabung dengan": {
+        "w": -0.8228,
+        "idf": 6.4621
+      },
+      "agar suasana": {
+        "w": -0.7973,
+        "idf": 5.9315
+      },
+      "karena setiap": {
+        "w": -0.7915,
+        "idf": 5.6737
+      },
+      "setuju": {
+        "w": -0.7768,
+        "idf": 5.6737
+      },
+      "membalas": {
+        "w": -0.7651,
+        "idf": 5.3635
+      },
+      "sebagai bentuk": {
+        "w": -0.7629,
+        "idf": 6.0567
+      },
+      "media": {
+        "w": -0.7502,
+        "idf": 5.2682
+      },
+      "keagamaan": {
+        "w": -0.7406,
+        "idf": 6.973
+      },
+      "tidak ada": {
+        "w": -0.7397,
+        "idf": 5.769
+      },
+      "hingga": {
+        "w": -0.7374,
+        "idf": 6.2798
+      },
+      "mencoba": {
+        "w": -0.7332,
+        "idf": 6.8188
+      },
+      "ketegangan": {
+        "w": -0.7322,
+        "idf": 6.3668
+      },
+      "siswa yang": {
+        "w": -0.7315,
+        "idf": 7.1553
+      },
+      "di": {
+        "w": -0.725,
+        "idf": 3.0281
+      },
+      "mendiamkan": {
+        "w": -0.7166,
+        "idf": 6.6853
+      },
+      "apabila": {
+        "w": -0.7133,
+        "idf": 6.1998
+      },
+      "saya membagikan": {
+        "w": -0.7107,
+        "idf": 6.5675
+      },
+      "sosial": {
+        "w": -0.7065,
+        "idf": 4.8935
+      },
+      "menerima": {
+        "w": -0.7049,
+        "idf": 5.1271
+      },
+      "sering": {
+        "w": -0.7008,
+        "idf": 6.6853
+      },
+      "protes": {
+        "w": -0.6933,
+        "idf": 6.8188
+      },
+      "ramai": {
+        "w": -0.6915,
+        "idf": 6.8188
+      },
+      "nyata": {
+        "w": -0.6907,
+        "idf": 6.973
+      },
+      "di lingkungan": {
+        "w": -0.6899,
+        "idf": 5.9921
+      },
+      "masih": {
+        "w": -0.6889,
+        "idf": 5.7202
+      },
+      "keras": {
+        "w": -0.6858,
+        "idf": 5.9315
+      },
+      "target": {
+        "w": -0.6814,
+        "idf": 7.1553
+      },
+      "halaman": {
+        "w": -0.6748,
+        "idf": 6.973
+      },
+      "suasana": {
+        "w": -0.6744,
+        "idf": 5.1538
+      },
+      "siapa": {
+        "w": -0.674,
+        "idf": 5.3635
+      },
+      "konflik": {
+        "w": -0.6733,
+        "idf": 5.7202
+      },
+      "kebebasan": {
+        "w": -0.673,
+        "idf": 5.9315
+      },
+      "yang tidak": {
+        "w": -0.6729,
+        "idf": 5.3307
+      },
+      "mereka": {
+        "w": -0.6729,
+        "idf": 3.7675
+      },
+      "informasi": {
+        "w": -0.6722,
+        "idf": 5.2094
+      },
+      "nama": {
+        "w": -0.6711,
+        "idf": 5.1012
+      },
+      "tanpa memberi": {
+        "w": -0.6607,
+        "idf": 5.9315
+      },
+      "terjadi": {
+        "w": -0.6512,
+        "idf": 5.2094
+      },
+      "keduanya": {
+        "w": -0.6478,
+        "idf": 6.8188
+      },
+      "supaya": {
+        "w": -0.6477,
+        "idf": 4.9581
+      },
+      "karena isi": {
+        "w": -0.6444,
+        "idf": 7.1553
+      },
+      "digunakan": {
+        "w": -0.6397,
+        "idf": 6.8188
+      },
+      "merekam": {
+        "w": -0.6352,
+        "idf": 6.973
+      },
+      "itu agar": {
+        "w": -0.6341,
+        "idf": 4.9581
+      },
+      "juga": {
+        "w": -0.6307,
+        "idf": 6.1998
+      },
+      "rumah": {
+        "w": -0.6237,
+        "idf": 5.2384
+      },
+      "sesuai jadwal": {
+        "w": -0.623,
+        "idf": 6.973
+      },
+      "ikut bergabung": {
+        "w": -0.6175,
+        "idf": 6.973
+      },
+      "lagi": {
+        "w": -0.6156,
+        "idf": 5.0271
+      },
+      "ucapannya": {
+        "w": -0.6092,
+        "idf": 6.6853
+      },
+      "kelompok": {
+        "w": -0.6089,
+        "idf": 3.9364
+      },
+      "imbauan": {
+        "w": -0.6065,
+        "idf": 6.6853
+      },
+      "akrab": {
+        "w": -0.6031,
+        "idf": 7.1553
+      },
+      "untuk memastikan": {
+        "w": -0.6005,
+        "idf": 6.8188
+      },
+      "luar": {
+        "w": -0.5999,
+        "idf": 5.5458
+      },
+      "kemungkinan": {
+        "w": -0.5997,
+        "idf": 6.8188
+      },
+      "pernyataan": {
+        "w": -0.5993,
+        "idf": 5.769
+      },
+      "setiap anggota": {
+        "w": -0.5984,
+        "idf": 6.973
+      },
+      "semua": {
+        "w": -0.594,
+        "idf": 3.9205
+      },
+      "memanas": {
+        "w": -0.5875,
+        "idf": 6.973
+      },
+      "untuk memeriksa": {
+        "w": -0.586,
+        "idf": 6.6853
+      },
+      "itu disertai": {
+        "w": -0.5846,
+        "idf": 7.1553
+      },
+      "seluruh kegiatan": {
+        "w": -0.583,
+        "idf": 7.1553
+      },
+      "untuk": {
+        "w": -0.577,
+        "idf": 2.9536
+      },
+      "mengeluarkan": {
+        "w": -0.5746,
+        "idf": 5.9921
+      },
+      "kepada peserta": {
+        "w": -0.5743,
+        "idf": 5.769
+      },
+      "menyampaikan pendapat": {
+        "w": -0.573,
+        "idf": 6.4621
+      },
+      "yang": {
+        "w": -0.572,
+        "idf": 2.3711
+      },
+      "seorang": {
+        "w": -0.572,
+        "idf": 6.8188
+      },
+      "peringatan": {
+        "w": -0.5676,
+        "idf": 5.9921
+      },
+      "penyebar": {
+        "w": -0.5666,
+        "idf": 6.8188
+      },
+      "mempertahankan": {
+        "w": -0.5663,
+        "idf": 5.7202
+      },
+      "permintaan": {
+        "w": -0.566,
+        "idf": 5.5458
+      },
+      "saya mencatat": {
+        "w": -0.5656,
+        "idf": 6.6853
+      },
+      "keributan": {
+        "w": -0.5636,
+        "idf": 6.1257
+      },
+      "untuk tidak": {
+        "w": -0.5607,
+        "idf": 6.973
+      },
+      "persoalan": {
+        "w": -0.5606,
+        "idf": 6.973
+      },
+      "siapa yang": {
+        "w": -0.557,
+        "idf": 6.973
+      },
+      "sudah": {
+        "w": -0.5567,
+        "idf": 4.8135
+      },
+      "membela": {
+        "w": -0.5553,
+        "idf": 6.6853
+      },
+      "lebih dulu": {
+        "w": -0.5534,
+        "idf": 6.2798
+      },
+      "tetap baik": {
+        "w": -0.5498,
+        "idf": 6.6853
+      },
+      "menghapus semua": {
+        "w": -0.5497,
+        "idf": 7.1553
+      },
+      "pembahasan": {
+        "w": -0.548,
+        "idf": 5.299
+      },
+      "ke aparat": {
+        "w": -0.5444,
+        "idf": 6.4621
+      },
+      "dan tidak": {
+        "w": -0.5434,
+        "idf": 4.8935
+      },
+      "konflik dan": {
+        "w": -0.5421,
+        "idf": 7.1553
+      },
+      "mengusulkan agar": {
+        "w": -0.541,
+        "idf": 4.9361
+      },
+      "nanti": {
+        "w": -0.5396,
+        "idf": 6.8188
+      },
+      "menuruti": {
+        "w": -0.5393,
+        "idf": 6.8188
+      },
+      "kelompok berbahaya": {
+        "w": -0.5356,
+        "idf": 7.1553
+      },
+      "mendapat": {
+        "w": -0.5342,
+        "idf": 6.1257
+      }
+    }
+  },
+  "TKP-JEJARING": {
+    "n_soal": 478,
+    "cv_top1_s5_web250": 77.4,
+    "cv_top1_45_web250": 87.4,
+    "terms": {
+      "dan": {
+        "w": 3.4109,
+        "idf": 2.0974
+      },
+      "mengajak": {
+        "w": 2.7787,
+        "idf": 3.9673
+      },
+      "menyepakati": {
+        "w": 2.6456,
+        "idf": 3.8967
+      },
+      "lalu": {
+        "w": 1.8667,
+        "idf": 2.8472
+      },
+      "bersama": {
+        "w": 1.7593,
+        "idf": 3.5921
+      },
+      "resmi": {
+        "w": 1.2574,
+        "idf": 4.5748
+      },
+      "mendampingi": {
+        "w": 1.2031,
+        "idf": 6.5822
+      },
+      "serta": {
+        "w": 1.1414,
+        "idf": 4.8674
+      },
+      "menghubungi": {
+        "w": 1.1071,
+        "idf": 4.4357
+      },
+      "sopan": {
+        "w": 1.0992,
+        "idf": 6.0714
+      },
+      "dan menawarkan": {
+        "w": 1.0622,
+        "idf": 5.6884
+      },
+      "mengusulkan": {
+        "w": 1.0568,
+        "idf": 4.1643
+      },
+      "beserta": {
+        "w": 1.0564,
+        "idf": 6.0069
+      },
+      "menjelaskan": {
+        "w": 1.056,
+        "idf": 4.0521
+      },
+      "mengingatkan": {
+        "w": 1.0213,
+        "idf": 5.8891
+      },
+      "menawarkan": {
+        "w": 1.0138,
+        "idf": 4.6363
+      },
+      "terbuka": {
+        "w": 1.0005,
+        "idf": 5.4473
+      },
+      "pembagian": {
+        "w": 0.9989,
+        "idf": 4.5898
+      },
+      "berbagi": {
+        "w": 0.9984,
+        "idf": 6.0069
+      },
+      "yang": {
+        "w": 0.9952,
+        "idf": 2.1988
+      },
+      "membagi": {
+        "w": 0.9909,
+        "idf": 5.0906
+      },
+      "kebutuhan": {
+        "w": 0.956,
+        "idf": 4.7364
+      },
+      "ketentuan": {
+        "w": 0.9525,
+        "idf": 6.1404
+      },
+      "membentuk": {
+        "w": 0.9436,
+        "idf": 6.3816
+      },
+      "mengonfirmasi": {
+        "w": 0.9384,
+        "idf": 5.9463
+      },
+      "memastikan": {
+        "w": 0.9354,
+        "idf": 4.9953
+      },
+      "dan tetap": {
+        "w": 0.9203,
+        "idf": 6.3816
+      },
+      "berdiskusi": {
+        "w": 0.9154,
+        "idf": 5.7837
+      },
+      "disepakati": {
+        "w": 0.9022,
+        "idf": 5.8891
+      },
+      "mengabari": {
+        "w": 0.901,
+        "idf": 6.0069
+      },
+      "sementara": {
+        "w": 0.896,
+        "idf": 5.1419
+      },
+      "diskusi": {
+        "w": 0.8896,
+        "idf": 5.3783
+      },
+      "perbaikan": {
+        "w": 0.8801,
+        "idf": 5.5606
+      },
+      "lewat": {
+        "w": 0.8747,
+        "idf": 5.8891
+      },
+      "mekanisme": {
+        "w": 0.8544,
+        "idf": 5.6014
+      },
+      "untuk": {
+        "w": 0.852,
+        "idf": 2.7682
+      },
+      "dengan": {
+        "w": 0.8458,
+        "idf": 2.8314
+      },
+      "bicara": {
+        "w": 0.8332,
+        "idf": 5.7349
+      },
+      "mengajaknya": {
+        "w": 0.8298,
+        "idf": 6.8336
+      },
+      "di wilayah": {
+        "w": 0.8251,
+        "idf": 6.8336
+      },
+      "tata": {
+        "w": 0.8234,
+        "idf": 6.2145
+      },
+      "aturan": {
+        "w": 0.8198,
+        "idf": 5.9463
+      },
+      "menanyakan": {
+        "w": 0.8167,
+        "idf": 4.9083
+      },
+      "teknis": {
+        "w": 0.8131,
+        "idf": 5.3783
+      },
+      "lintas": {
+        "w": 0.8128,
+        "idf": 6.4769
+      },
+      "kesepakatan": {
+        "w": 0.8039,
+        "idf": 5.283
+      },
+      "sambil": {
+        "w": 0.7882,
+        "idf": 4.5898
+      },
+      "sesuai": {
+        "w": 0.7787,
+        "idf": 4.0521
+      },
+      "pelatihan": {
+        "w": 0.7778,
+        "idf": 4.6523
+      },
+      "urutan": {
+        "w": 0.7777,
+        "idf": 6.3816
+      },
+      "data": {
+        "w": 0.7624,
+        "idf": 3.6615
+      },
+      "mengenai": {
+        "w": 0.7512,
+        "idf": 5.283
+      },
+      "kolaborasi": {
+        "w": 0.7487,
+        "idf": 5.8891
+      },
+      "lalu mengajak": {
+        "w": 0.7286,
+        "idf": 6.4769
+      },
+      "kontak": {
+        "w": 0.7247,
+        "idf": 5.835
+      },
+      "usulan tersebut": {
+        "w": 0.716,
+        "idf": 6.5822
+      },
+      "dalam rapat": {
+        "w": 0.7154,
+        "idf": 5.1959
+      },
+      "dikirim": {
+        "w": 0.712,
+        "idf": 6.5822
+      },
+      "pentingnya": {
+        "w": 0.7078,
+        "idf": 6.5822
+      },
+      "pengiriman": {
+        "w": 0.7074,
+        "idf": 5.8891
+      },
+      "yang tetap": {
+        "w": 0.7065,
+        "idf": 6.2946
+      },
+      "menerima permintaan": {
+        "w": 0.7062,
+        "idf": 6.9877
+      },
+      "tokoh": {
+        "w": 0.7043,
+        "idf": 6.1404
+      },
+      "mengirimkan": {
+        "w": 0.6991,
+        "idf": 4.9083
+      },
+      "tujuan": {
+        "w": 0.6989,
+        "idf": 5.5214
+      },
+      "menemui": {
+        "w": 0.6981,
+        "idf": 5.8891
+      },
+      "sebelum": {
+        "w": 0.6977,
+        "idf": 3.9837
+      },
+      "titik": {
+        "w": 0.6968,
+        "idf": 6.8336
+      },
+      "dengan sopan": {
+        "w": 0.6968,
+        "idf": 6.4769
+      },
+      "penyelesaian": {
+        "w": 0.696,
+        "idf": 6.0714
+      },
+      "adanya": {
+        "w": 0.693,
+        "idf": 6.2145
+      },
+      "saya mengajak": {
+        "w": 0.6902,
+        "idf": 6.3816
+      },
+      "mengarahkan": {
+        "w": 0.6833,
+        "idf": 5.835
+      },
+      "kemitraan": {
+        "w": 0.6821,
+        "idf": 6.5822
+      },
+      "langkah": {
+        "w": 0.6748,
+        "idf": 5.6014
+      },
+      "prioritas": {
+        "w": 0.6698,
+        "idf": 6.3816
+      },
+      "topik": {
+        "w": 0.669,
+        "idf": 6.7
+      },
+      "perjanjian": {
+        "w": 0.6606,
+        "idf": 6.2145
+      },
+      "secara": {
+        "w": 0.6496,
+        "idf": 3.5014
+      },
+      "jelas": {
+        "w": 0.6492,
+        "idf": 5.4836
+      },
+      "meminta maaf": {
+        "w": 0.6443,
+        "idf": 5.5606
+      },
+      "baru": {
+        "w": 0.644,
+        "idf": 4.462
+      },
+      "membantu": {
+        "w": 0.6391,
+        "idf": 4.8674
+      },
+      "batas": {
+        "w": 0.6364,
+        "idf": 5.7837
+      },
+      "dan mencari": {
+        "w": 0.6341,
+        "idf": 6.7
+      },
+      "menyepakati cara": {
+        "w": 0.6328,
+        "idf": 5.8891
+      },
+      "meminta data": {
+        "w": 0.6289,
+        "idf": 6.4769
+      },
+      "mengirimkannya": {
+        "w": 0.6281,
+        "idf": 6.5822
+      },
+      "memungkinkan": {
+        "w": 0.6271,
+        "idf": 6.9877
+      },
+      "sama resmi": {
+        "w": 0.6207,
+        "idf": 6.7
+      },
+      "membahas": {
+        "w": 0.6203,
+        "idf": 4.5454
+      },
+      "digital": {
+        "w": 0.6199,
+        "idf": 6.8336
+      },
+      "tiap": {
+        "w": 0.6198,
+        "idf": 5.4122
+      },
+      "tanpa harus": {
+        "w": 0.6194,
+        "idf": 6.9877
+      },
+      "daftar": {
+        "w": 0.6133,
+        "idf": 5.283
+      },
+      "pemakaian": {
+        "w": 0.613,
+        "idf": 6.1404
+      },
+      "kepada": {
+        "w": 0.6118,
+        "idf": 2.725
+      },
+      "lalu menyepakati": {
+        "w": 0.6092,
+        "idf": 5.6884
+      },
+      "menyusun": {
+        "w": 0.6073,
+        "idf": 4.4357
+      },
+      "secara terbuka": {
+        "w": 0.6025,
+        "idf": 6.2145
+      },
+      "informasi": {
+        "w": 0.5993,
+        "idf": 4.8876
+      },
+      "mendengarkan": {
+        "w": 0.5978,
+        "idf": 6.1404
+      },
+      "agar tetap": {
+        "w": 0.5928,
+        "idf": 7.17
+      },
+      "terbuka dan": {
+        "w": 0.5896,
+        "idf": 6.8336
+      },
+      "masukan": {
+        "w": 0.5865,
+        "idf": 5.5606
+      },
+      "dan menyusun": {
+        "w": 0.5863,
+        "idf": 6.8336
+      },
+      "seimbang": {
+        "w": 0.5843,
+        "idf": 6.3816
+      },
+      "seluruh anggota": {
+        "w": 0.5843,
+        "idf": 6.0714
+      },
+      "atasan lalu": {
+        "w": 0.5842,
+        "idf": 6.9877
+      },
+      "mengevaluasi": {
+        "w": 0.584,
+        "idf": 6.3816
+      },
+      "data yang": {
+        "w": 0.584,
+        "idf": 5.4122
+      },
+      "dan memastikan": {
+        "w": 0.5806,
+        "idf": 6.8336
+      },
+      "wilayah anda": {
+        "w": 0.5796,
+        "idf": 7.17
+      },
+      "kemudian": {
+        "w": 0.5791,
+        "idf": 5.4473
+      },
+      "merancang": {
+        "w": 0.5779,
+        "idf": 6.5822
+      },
+      "memihak": {
+        "w": 0.5757,
+        "idf": 7.17
+      },
+      "melatih": {
+        "w": 0.5735,
+        "idf": 6.9877
+      },
+      "maaf": {
+        "w": 0.5722,
+        "idf": 5.3137
+      },
+      "yang jelas": {
+        "w": 0.5707,
+        "idf": 6.8336
+      },
+      "secara pribadi": {
+        "w": 0.5691,
+        "idf": 6.5822
+      },
+      "cara": {
+        "w": 0.5661,
+        "idf": 4.4357
+      },
+      "keputusan": {
+        "w": 0.566,
+        "idf": 4.3727
+      },
+      "setiap anggota": {
+        "w": 0.5643,
+        "idf": 6.5822
+      },
+      "membantu rekan": {
+        "w": 0.5615,
+        "idf": 6.9877
+      },
+      "setiap": {
+        "w": 0.5597,
+        "idf": 3.9592
+      },
+      "karena": {
+        "w": -2.9364,
+        "idf": 3.3072
+      },
+      "saya": {
+        "w": -2.0841,
+        "idf": 3.4419
+      },
+      "sendiri": {
+        "w": -1.5927,
+        "idf": 3.6555
+      },
+      "membiarkan": {
+        "w": -1.3264,
+        "idf": 4.7721
+      },
+      "tidak": {
+        "w": -1.3094,
+        "idf": 3.12
+      },
+      "sudah": {
+        "w": -1.2897,
+        "idf": 4.3487
+      },
+      "kebijakan": {
+        "w": -1.2255,
+        "idf": 5.9463
+      },
+      "saya menawarkan": {
+        "w": -1.1731,
+        "idf": 6.3816
+      },
+      "ketika": {
+        "w": -1.171,
+        "idf": 5.8891
+      },
+      "menunggu": {
+        "w": -1.1501,
+        "idf": 4.0345
+      },
+      "sampai": {
+        "w": -1.1377,
+        "idf": 4.4487
+      },
+      "bahwa": {
+        "w": -1.1222,
+        "idf": 3.8027
+      },
+      "adalah": {
+        "w": -1.0285,
+        "idf": 6.2145
+      },
+      "dan tidak": {
+        "w": -1.0051,
+        "idf": 5.7349
+      },
+      "terlihat": {
+        "w": -0.9907,
+        "idf": 5.8891
+      },
+      "bukan": {
+        "w": -0.9617,
+        "idf": 5.2241
+      },
+      "tim untuk": {
+        "w": -0.9438,
+        "idf": 6.5822
+      },
+      "mempertahankan": {
+        "w": -0.9367,
+        "idf": 5.5606
+      },
+      "itu karena": {
+        "w": -0.9328,
+        "idf": 5.0418
+      },
+      "seluruh": {
+        "w": -0.9325,
+        "idf": 3.8967
+      },
+      "hanya": {
+        "w": -0.9247,
+        "idf": 4.7905
+      },
+      "media": {
+        "w": -0.906,
+        "idf": 5.8891
+      },
+      "agar": {
+        "w": -0.8825,
+        "idf": 2.3196
+      },
+      "menerima": {
+        "w": -0.8653,
+        "idf": 4.5748
+      },
+      "internal": {
+        "w": -0.8632,
+        "idf": 5.283
+      },
+      "secara sepihak": {
+        "w": -0.8593,
+        "idf": 7.17
+      },
+      "segera": {
+        "w": -0.8552,
+        "idf": 4.6363
+      },
+      "sebagai": {
+        "w": -0.8548,
+        "idf": 4.1351
+      },
+      "menyimpan": {
+        "w": -0.8544,
+        "idf": 5.835
+      },
+      "mengeluhkan": {
+        "w": -0.8457,
+        "idf": 6.9877
+      },
+      "agar seluruh": {
+        "w": -0.8321,
+        "idf": 6.3816
+      },
+      "memasukkan": {
+        "w": -0.8254,
+        "idf": 6.8336
+      },
+      "sesudahnya": {
+        "w": -0.8213,
+        "idf": 7.17
+      },
+      "jika": {
+        "w": -0.8143,
+        "idf": 5.4836
+      },
+      "media sosial": {
+        "w": -0.814,
+        "idf": 6.5822
+      },
+      "permintaan": {
+        "w": -0.813,
+        "idf": 4.531
+      },
+      "pada": {
+        "w": -0.8107,
+        "idf": 3.5977
+      },
+      "saja": {
+        "w": -0.786,
+        "idf": 4.8674
+      },
+      "penutupan": {
+        "w": -0.7828,
+        "idf": 6.8336
+      },
+      "oleh": {
+        "w": -0.7746,
+        "idf": 5.0183
+      },
+      "mau": {
+        "w": -0.7681,
+        "idf": 6.2145
+      },
+      "selalu": {
+        "w": -0.7678,
+        "idf": 5.8891
+      },
+      "membatalkan": {
+        "w": -0.7579,
+        "idf": 6.4769
+      },
+      "sebaiknya": {
+        "w": -0.7556,
+        "idf": 6.2946
+      },
+      "seperti": {
+        "w": -0.7542,
+        "idf": 5.7837
+      },
+      "membalas": {
+        "w": -0.7531,
+        "idf": 6.4769
+      },
+      "menentukan": {
+        "w": -0.7518,
+        "idf": 5.4122
+      },
+      "dalam laporan": {
+        "w": -0.7469,
+        "idf": 6.4769
+      },
+      "lagi": {
+        "w": -0.7469,
+        "idf": 5.283
+      },
+      "dulu": {
+        "w": -0.7446,
+        "idf": 5.2241
+      },
+      "agar program": {
+        "w": -0.7416,
+        "idf": 6.7
+      },
+      "melanjutkan": {
+        "w": -0.7399,
+        "idf": 5.835
+      },
+      "sehingga": {
+        "w": -0.7392,
+        "idf": 5.8891
+      },
+      "aktif": {
+        "w": -0.7306,
+        "idf": 5.3455
+      },
+      "terjadi": {
+        "w": -0.7276,
+        "idf": 5.3137
+      },
+      "tanpa": {
+        "w": -0.7223,
+        "idf": 3.3768
+      },
+      "dana": {
+        "w": -0.7181,
+        "idf": 6.0714
+      },
+      "menunda pembahasan": {
+        "w": -0.7158,
+        "idf": 6.8336
+      },
+      "cepat": {
+        "w": -0.7143,
+        "idf": 5.0906
+      },
+      "memprioritaskan": {
+        "w": -0.7114,
+        "idf": 7.17
+      },
+      "sesuai rencana": {
+        "w": -0.7098,
+        "idf": 6.5822
+      },
+      "dianggap": {
+        "w": -0.7076,
+        "idf": 5.1419
+      },
+      "seluruh data": {
+        "w": -0.7072,
+        "idf": 6.4769
+      },
+      "dahulu": {
+        "w": -0.7051,
+        "idf": 4.9083
+      },
+      "akhir": {
+        "w": -0.6971,
+        "idf": 5.7349
+      },
+      "daerah anda": {
+        "w": -0.6913,
+        "idf": 6.7
+      },
+      "bekerja": {
+        "w": -0.6911,
+        "idf": 4.9508
+      },
+      "sepihak": {
+        "w": -0.6894,
+        "idf": 6.8336
+      },
+      "setelah": {
+        "w": -0.689,
+        "idf": 4.489
+      },
+      "alat": {
+        "w": -0.6881,
+        "idf": 5.9463
+      },
+      "anggota lain": {
+        "w": -0.6867,
+        "idf": 5.4122
+      },
+      "menjadi": {
+        "w": -0.6826,
+        "idf": 5.1419
+      },
+      "dalam pembahasan": {
+        "w": -0.6821,
+        "idf": 6.9877
+      },
+      "menjanjikan": {
+        "w": -0.6776,
+        "idf": 6.5822
+      },
+      "tidak akan": {
+        "w": -0.674,
+        "idf": 6.7
+      },
+      "menunda": {
+        "w": -0.6722,
+        "idf": 4.7364
+      },
+      "telepon": {
+        "w": -0.6707,
+        "idf": 6.3816
+      },
+      "menganggap": {
+        "w": -0.6693,
+        "idf": 6.5822
+      },
+      "tersedia": {
+        "w": -0.6664,
+        "idf": 5.644
+      },
+      "keterlambatan": {
+        "w": -0.6652,
+        "idf": 5.5214
+      },
+      "mendapat": {
+        "w": -0.6629,
+        "idf": 6.0714
+      },
+      "di": {
+        "w": -0.6588,
+        "idf": 3.5645
+      },
+      "mengabaikan": {
+        "w": -0.6569,
+        "idf": 5.5214
+      },
+      "menghentikan": {
+        "w": -0.6564,
+        "idf": 5.9463
+      },
+      "atasan bahwa": {
+        "w": -0.6498,
+        "idf": 6.4769
+      },
+      "tenang": {
+        "w": -0.6479,
+        "idf": 6.8336
+      },
+      "anggota yang": {
+        "w": -0.6458,
+        "idf": 5.835
+      },
+      "sampai ada": {
+        "w": -0.6442,
+        "idf": 6.8336
+      },
+      "mengganti": {
+        "w": -0.6373,
+        "idf": 6.2145
+      },
+      "apabila": {
+        "w": -0.6366,
+        "idf": 6.4769
+      },
+      "staf": {
+        "w": -0.6322,
+        "idf": 5.7349
+      },
+      "memberi": {
+        "w": -0.6318,
+        "idf": 4.2151
+      },
+      "dengan alasan": {
+        "w": -0.6256,
+        "idf": 6.3816
+      },
+      "rencana": {
+        "w": -0.6191,
+        "idf": 5.0659
+      },
+      "keluhan": {
+        "w": -0.6156,
+        "idf": 5.2531
+      },
+      "mengurangi": {
+        "w": -0.6123,
+        "idf": 5.283
+      },
+      "diam": {
+        "w": -0.6098,
+        "idf": 6.0714
+      },
+      "terganggu": {
+        "w": -0.6086,
+        "idf": 6.7
+      },
+      "tertunda": {
+        "w": -0.6068,
+        "idf": 6.4769
+      },
+      "umum": {
+        "w": -0.6013,
+        "idf": 5.9463
+      },
+      "nama": {
+        "w": -0.6011,
+        "idf": 5.5606
+      },
+      "tersebut kepada": {
+        "w": -0.598,
+        "idf": 6.5822
+      },
+      "asumsi": {
+        "w": -0.5979,
+        "idf": 6.4769
+      },
+      "berikutnya": {
+        "w": -0.5971,
+        "idf": 4.6686
+      },
+      "komunikasi dengan": {
+        "w": -0.5961,
+        "idf": 6.9877
+      },
+      "meminta rekan": {
+        "w": -0.5913,
+        "idf": 5.6884
+      },
+      "rapat pimpinan": {
+        "w": -0.5906,
+        "idf": 6.8336
+      },
+      "program": {
+        "w": -0.5883,
+        "idf": 4.1843
+      },
+      "saya mengusulkan": {
+        "w": -0.5872,
+        "idf": 5.9463
+      },
+      "kesalahan": {
+        "w": -0.582,
+        "idf": 6.2145
+      },
+      "lain": {
+        "w": -0.5761,
+        "idf": 3.4762
+      },
+      "kerja yang": {
+        "w": -0.5758,
+        "idf": 6.3816
+      },
+      "dipercaya": {
+        "w": -0.5741,
+        "idf": 7.17
+      },
+      "pegawai": {
+        "w": -0.574,
+        "idf": 4.8282
+      },
+      "malam": {
+        "w": -0.5694,
+        "idf": 6.4769
+      },
+      "bidangnya": {
+        "w": -0.5681,
+        "idf": 6.7
+      },
+      "akan": {
+        "w": -0.5625,
+        "idf": 4.8476
+      },
+      "memperoleh": {
+        "w": -0.5625,
+        "idf": 6.0714
+      },
+      "selesai": {
+        "w": -0.5614,
+        "idf": 4.5168
+      },
+      "dekat": {
+        "w": -0.5607,
+        "idf": 6.9877
+      },
+      "tanpa menjelaskan": {
+        "w": -0.5604,
+        "idf": 6.7
+      },
+      "sampai ia": {
+        "w": -0.556,
+        "idf": 6.7
+      },
+      "bidang yang": {
+        "w": -0.5556,
+        "idf": 7.17
+      },
+      "lama": {
+        "w": -0.5549,
+        "idf": 5.1959
+      },
+      "lembaga swasta": {
+        "w": -0.5506,
+        "idf": 7.17
+      }
+    }
+  },
+  "TKP-PELAYANAN": {
+    "n_soal": 557,
+    "cv_top1_s5_web250": 58.2,
+    "cv_top1_45_web250": 75.8,
+    "terms": {
+      "lalu": {
+        "w": 2.5865,
+        "idf": 2.5075
+      },
+      "menjelaskan": {
+        "w": 2.3994,
+        "idf": 3.1093
+      },
+      "dan": {
+        "w": 2.1678,
+        "idf": 2.0407
+      },
+      "serta": {
+        "w": 2.0698,
+        "idf": 5.0203
+      },
+      "memastikan": {
+        "w": 1.5999,
+        "idf": 4.3272
+      },
+      "dengan": {
+        "w": 1.4086,
+        "idf": 2.8686
+      },
+      "mengusulkan": {
+        "w": 1.2291,
+        "idf": 4.838
+      },
+      "menelepon": {
+        "w": 1.205,
+        "idf": 4.9434
+      },
+      "memproses": {
+        "w": 1.1725,
+        "idf": 5.4984
+      },
+      "batas": {
+        "w": 1.1626,
+        "idf": 5.6002
+      },
+      "mencocokkan": {
+        "w": 1.069,
+        "idf": 5.4984
+      },
+      "kebutuhan": {
+        "w": 1.0672,
+        "idf": 5.1482
+      },
+      "membantu": {
+        "w": 1.0581,
+        "idf": 4.5379
+      },
+      "sopan": {
+        "w": 1.0429,
+        "idf": 5.2948
+      },
+      "jam": {
+        "w": 1.0354,
+        "idf": 4.925
+      },
+      "cara": {
+        "w": 1.0243,
+        "idf": 5.0005
+      },
+      "dengan sopan": {
+        "w": 1.0018,
+        "idf": 5.3214
+      },
+      "maaf": {
+        "w": 0.9886,
+        "idf": 4.6983
+      },
+      "menelusuri": {
+        "w": 0.983,
+        "idf": 6.6298
+      },
+      "disertai": {
+        "w": 0.9738,
+        "idf": 6.042
+      },
+      "menjelaskan bahwa": {
+        "w": 0.9662,
+        "idf": 4.3172
+      },
+      "sabar": {
+        "w": 0.9513,
+        "idf": 6.0991
+      },
+      "begitu": {
+        "w": 0.9488,
+        "idf": 6.042
+      },
+      "menawarkan": {
+        "w": 0.933,
+        "idf": 4.8548
+      },
+      "ramah": {
+        "w": 0.9271,
+        "idf": 5.4666
+      },
+      "aturan": {
+        "w": 0.9269,
+        "idf": 5.0822
+      },
+      "lalu mengirim": {
+        "w": 0.9114,
+        "idf": 6.042
+      },
+      "lalu menyerahkan": {
+        "w": 0.9005,
+        "idf": 6.2243
+      },
+      "sambil": {
+        "w": 0.8993,
+        "idf": 4.0271
+      },
+      "pelayanan agar": {
+        "w": 0.8949,
+        "idf": 6.4475
+      },
+      "memeriksa": {
+        "w": 0.8841,
+        "idf": 4.205
+      },
+      "isian": {
+        "w": 0.8677,
+        "idf": 6.042
+      },
+      "dan memberikan": {
+        "w": 0.8601,
+        "idf": 6.2933
+      },
+      "mengabarinya": {
+        "w": 0.8563,
+        "idf": 6.8529
+      },
+      "namun": {
+        "w": 0.8507,
+        "idf": 6.3674
+      },
+      "membangun": {
+        "w": 0.8386,
+        "idf": 7.3229
+      },
+      "juga": {
+        "w": 0.8365,
+        "idf": 6.2243
+      },
+      "mengabari": {
+        "w": 0.8352,
+        "idf": 5.6743
+      },
+      "beserta": {
+        "w": 0.835,
+        "idf": 5.7543
+      },
+      "meminta maaf": {
+        "w": 0.8313,
+        "idf": 4.9811
+      },
+      "sore": {
+        "w": 0.8309,
+        "idf": 5.6002
+      },
+      "kemudian": {
+        "w": 0.8293,
+        "idf": 5.1947
+      },
+      "yang pulang": {
+        "w": 0.8252,
+        "idf": 6.7351
+      },
+      "memperbaiki": {
+        "w": 0.8245,
+        "idf": 5.6365
+      },
+      "mengusulkan kepada": {
+        "w": 0.8211,
+        "idf": 6.8529
+      },
+      "menunjukkan": {
+        "w": 0.8163,
+        "idf": 4.6419
+      },
+      "menyamakan": {
+        "w": 0.8111,
+        "idf": 7.1406
+      },
+      "mengantar": {
+        "w": 0.8066,
+        "idf": 6.042
+      },
+      "lewat": {
+        "w": 0.8018,
+        "idf": 5.2188
+      },
+      "pemohon yang": {
+        "w": 0.8002,
+        "idf": 6.5345
+      },
+      "kedua": {
+        "w": 0.7976,
+        "idf": 4.2976
+      },
+      "bahasa": {
+        "w": 0.7972,
+        "idf": 5.4984
+      },
+      "berkoordinasi": {
+        "w": 0.7944,
+        "idf": 6.8529
+      },
+      "pertanyaan": {
+        "w": 0.7885,
+        "idf": 6.1598
+      },
+      "dengan ramah": {
+        "w": 0.7799,
+        "idf": 5.8878
+      },
+      "kendala": {
+        "w": 0.7663,
+        "idf": 6.4475
+      },
+      "memeriksa berkasnya": {
+        "w": 0.7597,
+        "idf": 6.9865
+      },
+      "dan mencatat": {
+        "w": 0.759,
+        "idf": 6.4475
+      },
+      "berusaha": {
+        "w": 0.7567,
+        "idf": 5.8878
+      },
+      "dan menjelaskan": {
+        "w": 0.7553,
+        "idf": 5.3214
+      },
+      "lalu menjelaskan": {
+        "w": 0.7501,
+        "idf": 5.6365
+      },
+      "pendaftar itu": {
+        "w": 0.741,
+        "idf": 7.3229
+      },
+      "memanggil": {
+        "w": 0.7373,
+        "idf": 5.3488
+      },
+      "survei": {
+        "w": 0.729,
+        "idf": 5.6365
+      },
+      "saya menjelaskan": {
+        "w": 0.7217,
+        "idf": 4.9621
+      },
+      "menenangkan": {
+        "w": 0.7189,
+        "idf": 5.5651
+      },
+      "mencatat": {
+        "w": 0.7169,
+        "idf": 4.1874
+      },
+      "nomor": {
+        "w": 0.7058,
+        "idf": 3.8204
+      },
+      "publik": {
+        "w": 0.702,
+        "idf": 5.0405
+      },
+      "sambil menjelaskan": {
+        "w": 0.6979,
+        "idf": 6.2933
+      },
+      "memberi warga": {
+        "w": 0.6915,
+        "idf": 6.9865
+      },
+      "contoh": {
+        "w": 0.6906,
+        "idf": 5.7969
+      },
+      "pengecekan": {
+        "w": 0.6896,
+        "idf": 7.1406
+      },
+      "terbaik": {
+        "w": 0.6878,
+        "idf": 7.1406
+      },
+      "maupun": {
+        "w": 0.6745,
+        "idf": 6.8529
+      },
+      "mengundang": {
+        "w": 0.664,
+        "idf": 6.7351
+      },
+      "perbaikan": {
+        "w": 0.6619,
+        "idf": 4.8548
+      },
+      "dan memberi": {
+        "w": 0.6601,
+        "idf": 5.7135
+      },
+      "data": {
+        "w": 0.6596,
+        "idf": 4.5135
+      },
+      "berkala": {
+        "w": 0.6573,
+        "idf": 6.1598
+      },
+      "hak": {
+        "w": 0.657,
+        "idf": 6.7351
+      },
+      "bahwa layanan": {
+        "w": 0.6564,
+        "idf": 6.3674
+      },
+      "karena loket": {
+        "w": 0.6557,
+        "idf": 7.3229
+      },
+      "keluhannya": {
+        "w": 0.6537,
+        "idf": 5.7969
+      },
+      "mengajak": {
+        "w": 0.6536,
+        "idf": 5.9366
+      },
+      "segera": {
+        "w": 0.6528,
+        "idf": 4.3474
+      },
+      "itu sesuai": {
+        "w": 0.6478,
+        "idf": 7.1406
+      },
+      "semua pegawai": {
+        "w": 0.647,
+        "idf": 6.7351
+      },
+      "sistem": {
+        "w": 0.6453,
+        "idf": 4.6016
+      },
+      "menanyakan": {
+        "w": 0.6449,
+        "idf": 4.5256
+      },
+      "terbuka": {
+        "w": 0.6434,
+        "idf": 6.0991
+      },
+      "segera memanggil": {
+        "w": 0.6421,
+        "idf": 6.9865
+      },
+      "layanan agar": {
+        "w": 0.6396,
+        "idf": 6.7351
+      },
+      "yang dapat": {
+        "w": 0.6387,
+        "idf": 6.6298
+      },
+      "resmi yang": {
+        "w": 0.6284,
+        "idf": 7.3229
+      },
+      "lantai satu": {
+        "w": 0.628,
+        "idf": 6.7351
+      },
+      "singkat": {
+        "w": 0.6278,
+        "idf": 5.9879
+      },
+      "menyerahkan": {
+        "w": 0.6262,
+        "idf": 5.0005
+      },
+      "karena data": {
+        "w": 0.6228,
+        "idf": 7.3229
+      },
+      "pernah": {
+        "w": 0.6227,
+        "idf": 6.2933
+      },
+      "penanganan": {
+        "w": 0.6225,
+        "idf": 5.9879
+      },
+      "pos": {
+        "w": 0.6219,
+        "idf": 6.4475
+      },
+      "sekolah": {
+        "w": 0.6185,
+        "idf": 5.8413
+      },
+      "memantau": {
+        "w": 0.6174,
+        "idf": 6.0991
+      },
+      "tertentu": {
+        "w": 0.6173,
+        "idf": 6.2243
+      },
+      "berwenang": {
+        "w": 0.6157,
+        "idf": 6.042
+      },
+      "menyampaikan": {
+        "w": 0.6156,
+        "idf": 4.0051
+      },
+      "warga menunggu": {
+        "w": 0.6155,
+        "idf": 5.7969
+      },
+      "tablet": {
+        "w": 0.6152,
+        "idf": 7.1406
+      },
+      "mendengarkan": {
+        "w": 0.6137,
+        "idf": 5.7543
+      },
+      "kepada kepala": {
+        "w": 0.6113,
+        "idf": 5.6743
+      },
+      "pesan itu": {
+        "w": 0.6105,
+        "idf": 7.3229
+      },
+      "seluruh pengguna": {
+        "w": 0.6102,
+        "idf": 7.3229
+      },
+      "buku": {
+        "w": 0.61,
+        "idf": 5.2948
+      },
+      "ruangan": {
+        "w": 0.6086,
+        "idf": 5.5312
+      },
+      "tarif": {
+        "w": 0.6085,
+        "idf": 6.0991
+      },
+      "mendapatkan": {
+        "w": 0.6073,
+        "idf": 6.6298
+      },
+      "meminta rekan": {
+        "w": 0.6063,
+        "idf": 5.6002
+      },
+      "kepada atasan": {
+        "w": 0.6043,
+        "idf": 5.406
+      },
+      "merancang": {
+        "w": 0.6039,
+        "idf": 7.1406
+      },
+      "lalu memberikan": {
+        "w": 0.603,
+        "idf": 6.3674
+      },
+      "menjemput": {
+        "w": 0.596,
+        "idf": 7.3229
+      },
+      "tersedia": {
+        "w": 0.5956,
+        "idf": 5.2688
+      },
+      "itu dengan": {
+        "w": 0.5952,
+        "idf": 5.3488
+      },
+      "dan fasilitas": {
+        "w": 0.5942,
+        "idf": 7.3229
+      },
+      "karena": {
+        "w": -3.409,
+        "idf": 3.242
+      },
+      "saya": {
+        "w": -2.5675,
+        "idf": 2.501
+      },
+      "agar": {
+        "w": -1.9947,
+        "idf": 2.4147
+      },
+      "dianggap": {
+        "w": -1.3534,
+        "idf": 5.7543
+      },
+      "membiarkan": {
+        "w": -1.2973,
+        "idf": 5.2435
+      },
+      "sendiri": {
+        "w": -1.2135,
+        "idf": 4.1366
+      },
+      "menyimpan": {
+        "w": -1.1853,
+        "idf": 5.6743
+      },
+      "tidak": {
+        "w": -1.1805,
+        "idf": 3.1958
+      },
+      "sudah": {
+        "w": -1.1213,
+        "idf": 4.1283
+      },
+      "bukan": {
+        "w": -1.1203,
+        "idf": 4.8719
+      },
+      "namanya": {
+        "w": -1.1123,
+        "idf": 6.2933
+      },
+      "menyarankannya": {
+        "w": -1.0971,
+        "idf": 5.8413
+      },
+      "itu sendiri": {
+        "w": -1.0961,
+        "idf": 6.5345
+      },
+      "membalas": {
+        "w": -1.0957,
+        "idf": 5.7969
+      },
+      "hanya": {
+        "w": -1.0631,
+        "idf": 4.9434
+      },
+      "lama": {
+        "w": -1.0454,
+        "idf": 4.907
+      },
+      "warga di": {
+        "w": -1.0315,
+        "idf": 6.5345
+      },
+      "bahwa": {
+        "w": -1.0305,
+        "idf": 3.242
+      },
+      "kantor": {
+        "w": -1.0297,
+        "idf": 4.0051
+      },
+      "terlihat": {
+        "w": -1.0259,
+        "idf": 6.0991
+      },
+      "itu karena": {
+        "w": -1.0249,
+        "idf": 5.1037
+      },
+      "agar warga": {
+        "w": -1.0216,
+        "idf": 5.0612
+      },
+      "sepenuhnya": {
+        "w": -0.9955,
+        "idf": 6.6298
+      },
+      "menyampaikan bahwa": {
+        "w": -0.9669,
+        "idf": 5.2435
+      },
+      "menghentikan layanan": {
+        "w": -0.9654,
+        "idf": 7.1406
+      },
+      "dengan nada": {
+        "w": -0.9648,
+        "idf": 6.6298
+      },
+      "nada": {
+        "w": -0.9648,
+        "idf": 6.6298
+      },
+      "nilai": {
+        "w": -0.959,
+        "idf": 6.1598
+      },
+      "meminta petugas": {
+        "w": -0.9366,
+        "idf": 4.925
+      },
+      "menghindari": {
+        "w": -0.9346,
+        "idf": 6.9865
+      },
+      "lebih awal": {
+        "w": -0.9286,
+        "idf": 6.9865
+      },
+      "masuk": {
+        "w": -0.9232,
+        "idf": 5.4984
+      },
+      "menutup": {
+        "w": -0.9178,
+        "idf": 6.2933
+      },
+      "angka": {
+        "w": -0.9041,
+        "idf": 6.4475
+      },
+      "akan": {
+        "w": -0.8989,
+        "idf": 4.7427
+      },
+      "oleh": {
+        "w": -0.889,
+        "idf": 5.1947
+      },
+      "meminta pemohon": {
+        "w": -0.8759,
+        "idf": 5.8878
+      },
+      "setelah": {
+        "w": -0.8477,
+        "idf": 3.9765
+      },
+      "masing": {
+        "w": -0.8345,
+        "idf": 6.4475
+      },
+      "bukan urusan": {
+        "w": -0.8304,
+        "idf": 6.4475
+      },
+      "sedang": {
+        "w": -0.8241,
+        "idf": 4.7427
+      },
+      "panjang": {
+        "w": -0.8121,
+        "idf": 6.042
+      },
+      "mengatakan": {
+        "w": -0.8099,
+        "idf": 5.9879
+      },
+      "bisa": {
+        "w": -0.8095,
+        "idf": 4.0124
+      },
+      "yang sama": {
+        "w": -0.8029,
+        "idf": 5.5651
+      },
+      "menegur": {
+        "w": -0.7948,
+        "idf": 5.9366
+      },
+      "keras": {
+        "w": -0.7946,
+        "idf": 6.5345
+      },
+      "menggunakan": {
+        "w": -0.7932,
+        "idf": 5.377
+      },
+      "lalu meminta": {
+        "w": -0.7871,
+        "idf": 4.6016
+      },
+      "administrasi": {
+        "w": -0.7763,
+        "idf": 5.9879
+      },
+      "nama": {
+        "w": -0.7709,
+        "idf": 5.3214
+      },
+      "akhir": {
+        "w": -0.7656,
+        "idf": 6.4475
+      },
+      "internet": {
+        "w": -0.7595,
+        "idf": 6.7351
+      },
+      "orang": {
+        "w": -0.7573,
+        "idf": 5.2435
+      },
+      "pada": {
+        "w": -0.7441,
+        "idf": 3.5758
+      },
+      "menghentikan": {
+        "w": -0.7426,
+        "idf": 5.9879
+      },
+      "instansi": {
+        "w": -0.7402,
+        "idf": 5.7135
+      },
+      "keluarga": {
+        "w": -0.7382,
+        "idf": 4.7129
+      },
+      "memintanya": {
+        "w": -0.7381,
+        "idf": 4.5015
+      },
+      "pemberitahuan": {
+        "w": -0.7248,
+        "idf": 6.4475
+      },
+      "menganggap": {
+        "w": -0.7218,
+        "idf": 7.1406
+      },
+      "terlalu": {
+        "w": -0.7182,
+        "idf": 5.9879
+      },
+      "sudah selesai": {
+        "w": -0.711,
+        "idf": 7.1406
+      },
+      "sambil menunggu": {
+        "w": -0.7087,
+        "idf": 5.9366
+      },
+      "tokoh masyarakat": {
+        "w": -0.7081,
+        "idf": 7.3229
+      },
+      "tokoh": {
+        "w": -0.7081,
+        "idf": 7.3229
+      },
+      "paling": {
+        "w": -0.7074,
+        "idf": 5.3214
+      },
+      "saya menawarkan": {
+        "w": -0.7047,
+        "idf": 6.0991
+      },
+      "wajib": {
+        "w": -0.7019,
+        "idf": 6.4475
+      },
+      "yang diperlukan": {
+        "w": -0.701,
+        "idf": 6.2243
+      },
+      "membawa": {
+        "w": -0.6998,
+        "idf": 5.1257
+      },
+      "organisasi": {
+        "w": -0.6992,
+        "idf": 7.3229
+      },
+      "meminta nenek": {
+        "w": -0.6979,
+        "idf": 7.1406
+      },
+      "menerima tawaran": {
+        "w": -0.6947,
+        "idf": 6.9865
+      },
+      "keributan": {
+        "w": -0.6935,
+        "idf": 6.3674
+      },
+      "agar ia": {
+        "w": -0.6853,
+        "idf": 5.3214
+      },
+      "saya menyimpan": {
+        "w": -0.6832,
+        "idf": 6.3674
+      },
+      "menentukan": {
+        "w": -0.6827,
+        "idf": 5.6002
+      },
+      "depan": {
+        "w": -0.6804,
+        "idf": 5.1482
+      },
+      "jawab": {
+        "w": -0.6797,
+        "idf": 5.9879
+      },
+      "saran": {
+        "w": -0.6797,
+        "idf": 6.0991
+      },
+      "agar bisa": {
+        "w": -0.6788,
+        "idf": 5.9879
+      },
+      "air": {
+        "w": -0.6772,
+        "idf": 5.8413
+      },
+      "biaya": {
+        "w": -0.6764,
+        "idf": 5.7543
+      },
+      "semua warga": {
+        "w": -0.6762,
+        "idf": 6.2243
+      },
+      "saya mengirim": {
+        "w": -0.6753,
+        "idf": 5.5651
+      },
+      "seluruh": {
+        "w": -0.6741,
+        "idf": 4.368
+      },
+      "kolektif": {
+        "w": -0.6732,
+        "idf": 7.3229
+      },
+      "menjadwalkan": {
+        "w": -0.671,
+        "idf": 5.9879
+      },
+      "berjanji": {
+        "w": -0.6693,
+        "idf": 5.7543
+      },
+      "memang": {
+        "w": -0.6655,
+        "idf": 5.5312
+      },
+      "banyak": {
+        "w": -0.6654,
+        "idf": 5.7969
+      },
+      "jasa": {
+        "w": -0.6622,
+        "idf": 6.7351
+      },
+      "menunggu": {
+        "w": -0.6618,
+        "idf": 3.6391
+      },
+      "menurut": {
+        "w": -0.6593,
+        "idf": 6.2243
+      },
+      "saja": {
+        "w": -0.6568,
+        "idf": 5.3214
+      },
+      "warga": {
+        "w": -0.6562,
+        "idf": 2.3421
+      },
+      "saya memintanya": {
+        "w": -0.6541,
+        "idf": 5.7969
+      },
+      "berkurang": {
+        "w": -0.6531,
+        "idf": 6.9865
+      },
+      "menunjukkan bagian": {
+        "w": -0.6504,
+        "idf": 6.9865
+      },
+      "saya menyarankannya": {
+        "w": -0.6488,
+        "idf": 6.7351
+      },
+      "bagi warga": {
+        "w": -0.6463,
+        "idf": 7.3229
+      },
+      "tempat duduk": {
+        "w": -0.6444,
+        "idf": 7.1406
+      },
+      "tugas": {
+        "w": -0.6425,
+        "idf": 5.6002
+      },
+      "penerima": {
+        "w": -0.6404,
+        "idf": 5.4359
+      },
+      "warga bahwa": {
+        "w": -0.6394,
+        "idf": 6.1598
+      },
+      "bisa langsung": {
+        "w": -0.6376,
+        "idf": 6.8529
+      },
+      "lain": {
+        "w": -0.6367,
+        "idf": 3.6906
+      },
+      "mengikuti": {
+        "w": -0.6352,
+        "idf": 5.2688
+      },
+      "salinan": {
+        "w": -0.6336,
+        "idf": 5.3488
+      },
+      "menutup loket": {
+        "w": -0.6328,
+        "idf": 7.1406
+      },
+      "datang lagi": {
+        "w": -0.6317,
+        "idf": 6.2243
+      },
+      "membaca": {
+        "w": -0.63,
+        "idf": 5.6365
+      },
+      "lagi": {
+        "w": -0.63,
+        "idf": 5.3488
+      },
+      "pendapat": {
+        "w": -0.6254,
+        "idf": 7.3229
+      },
+      "menyarankan": {
+        "w": -0.6251,
+        "idf": 4.1283
+      },
+      "sering": {
+        "w": -0.6233,
+        "idf": 6.2243
+      },
+      "tanpa": {
+        "w": -0.6204,
+        "idf": 3.7013
+      },
+      "komentar": {
+        "w": -0.6158,
+        "idf": 6.5345
+      },
+      "ikut": {
+        "w": -0.6157,
+        "idf": 5.8878
+      },
+      "meminta": {
+        "w": -0.6157,
+        "idf": 2.5642
+      },
+      "layanan dan": {
+        "w": -0.6152,
+        "idf": 6.9865
+      },
+      "pusat": {
+        "w": -0.6148,
+        "idf": 5.6743
+      },
+      "waktu dan": {
+        "w": -0.6134,
+        "idf": 7.3229
+      },
+      "pergi": {
+        "w": -0.6123,
+        "idf": 7.3229
+      }
+    }
+  },
+  "TKP-PROFESIONALISME": {
+    "n_soal": 523,
+    "cv_top1_s5_web250": 63.3,
+    "cv_top1_45_web250": 81.3,
+    "terms": {
+      "dan": {
+        "w": 2.6275,
+        "idf": 1.9458
+      },
+      "lalu": {
+        "w": 1.7166,
+        "idf": 2.8855
+      },
+      "sambil": {
+        "w": 1.5986,
+        "idf": 4.1689
+      },
+      "sebelum": {
+        "w": 1.5062,
+        "idf": 3.788
+      },
+      "resmi": {
+        "w": 1.407,
+        "idf": 4.6647
+      },
+      "memperbaiki": {
+        "w": 1.4066,
+        "idf": 4.5
+      },
+      "menyusun": {
+        "w": 1.3815,
+        "idf": 4.4506
+      },
+      "tiap": {
+        "w": 1.3679,
+        "idf": 5.4682
+      },
+      "kepada": {
+        "w": 1.3494,
+        "idf": 2.7736
+      },
+      "beserta": {
+        "w": 1.3397,
+        "idf": 5.6913
+      },
+      "sopan": {
+        "w": 1.2875,
+        "idf": 5.1558
+      },
+      "menjelaskan": {
+        "w": 1.2836,
+        "idf": 3.879
+      },
+      "segera": {
+        "w": 1.1822,
+        "idf": 4.7105
+      },
+      "mengajak": {
+        "w": 1.1702,
+        "idf": 6.2303
+      },
+      "mengakui": {
+        "w": 1.134,
+        "idf": 5.8737
+      },
+      "menghubungi": {
+        "w": 1.127,
+        "idf": 5.1805
+      },
+      "contoh": {
+        "w": 1.1265,
+        "idf": 5.1082
+      },
+      "dengan sopan": {
+        "w": 1.1143,
+        "idf": 5.3141
+      },
+      "prioritas": {
+        "w": 1.1088,
+        "idf": 5.8249
+      },
+      "mempelajari": {
+        "w": 1.0943,
+        "idf": 5.343
+      },
+      "itu dan": {
+        "w": 1.083,
+        "idf": 5.7339
+      },
+      "mengadakan": {
+        "w": 1.0701,
+        "idf": 6.0968
+      },
+      "memasang": {
+        "w": 1.0675,
+        "idf": 6.3845
+      },
+      "serta": {
+        "w": 1.031,
+        "idf": 5.343
+      },
+      "menawarkan": {
+        "w": 1.0161,
+        "idf": 5.5736
+      },
+      "menelusuri": {
+        "w": 1.0034,
+        "idf": 6.1614
+      },
+      "menolak": {
+        "w": 1.0022,
+        "idf": 4.142
+      },
+      "mencocokkan": {
+        "w": 1.0022,
+        "idf": 5.979
+      },
+      "bagian yang": {
+        "w": 1.0005,
+        "idf": 5.8249
+      },
+      "mengabari": {
+        "w": 0.9894,
+        "idf": 5.8737
+      },
+      "sesuai": {
+        "w": 0.9783,
+        "idf": 3.7277
+      },
+      "memeriksa": {
+        "w": 0.9542,
+        "idf": 4.3476
+      },
+      "hari ini": {
+        "w": 0.9449,
+        "idf": 5.0193
+      },
+      "menguji": {
+        "w": 0.9275,
+        "idf": 6.5668
+      },
+      "mengusulkan": {
+        "w": 0.9126,
+        "idf": 4.6647
+      },
+      "risiko": {
+        "w": 0.9015,
+        "idf": 6.3845
+      },
+      "semangat": {
+        "w": 0.9,
+        "idf": 6.79
+      },
+      "mengingatkan": {
+        "w": 0.8999,
+        "idf": 5.8249
+      },
+      "saya mencocokkan": {
+        "w": 0.895,
+        "idf": 6.3845
+      },
+      "lain agar": {
+        "w": 0.8779,
+        "idf": 5.8737
+      },
+      "menemui": {
+        "w": 0.873,
+        "idf": 6.3045
+      },
+      "melaporkan": {
+        "w": 0.8722,
+        "idf": 4.1599
+      },
+      "mendesak": {
+        "w": 0.8648,
+        "idf": 6.6722
+      },
+      "identitas": {
+        "w": 0.8583,
+        "idf": 6.3045
+      },
+      "koreksi": {
+        "w": 0.8582,
+        "idf": 5.7784
+      },
+      "data": {
+        "w": 0.8428,
+        "idf": 3.9136
+      },
+      "pendampingan": {
+        "w": 0.8324,
+        "idf": 6.79
+      },
+      "lalu memeriksa": {
+        "w": 0.8195,
+        "idf": 6.4715
+      },
+      "bicara": {
+        "w": 0.8105,
+        "idf": 6.79
+      },
+      "sungguh": {
+        "w": 0.8074,
+        "idf": 7.0776
+      },
+      "terkait": {
+        "w": 0.8069,
+        "idf": 5.6113
+      },
+      "langsung kepada": {
+        "w": 0.791,
+        "idf": 6.5668
+      },
+      "menyampaikan": {
+        "w": 0.7908,
+        "idf": 4.1072
+      },
+      "aturan": {
+        "w": 0.79,
+        "idf": 5.1805
+      },
+      "masukan": {
+        "w": 0.7857,
+        "idf": 5.7784
+      },
+      "rencana perbaikan": {
+        "w": 0.7792,
+        "idf": 6.6722
+      },
+      "membahas": {
+        "w": 0.7782,
+        "idf": 5.7339
+      },
+      "maksimal": {
+        "w": 0.7661,
+        "idf": 7.0776
+      },
+      "saat itu": {
+        "w": 0.7634,
+        "idf": 7.0776
+      },
+      "mutu": {
+        "w": 0.7608,
+        "idf": 6.2303
+      },
+      "jelas": {
+        "w": 0.7526,
+        "idf": 6.3045
+      },
+      "satu": {
+        "w": 0.75,
+        "idf": 4.7751
+      },
+      "pengganti": {
+        "w": 0.747,
+        "idf": 4.9982
+      },
+      "melaporkannya": {
+        "w": 0.7445,
+        "idf": 6.0968
+      },
+      "diproses": {
+        "w": 0.7371,
+        "idf": 6.79
+      },
+      "memastikan": {
+        "w": 0.735,
+        "idf": 5.3141
+      },
+      "harus": {
+        "w": 0.7334,
+        "idf": 5.6113
+      },
+      "ganda": {
+        "w": 0.7315,
+        "idf": 6.79
+      },
+      "ditindaklanjuti": {
+        "w": 0.7261,
+        "idf": 6.9235
+      },
+      "harian": {
+        "w": 0.7245,
+        "idf": 6.2303
+      },
+      "dengan": {
+        "w": 0.72,
+        "idf": 2.8931
+      },
+      "kepada atasan": {
+        "w": 0.7167,
+        "idf": 4.2154
+      },
+      "ulang": {
+        "w": 0.7149,
+        "idf": 4.5387
+      },
+      "menerima tugas": {
+        "w": 0.7128,
+        "idf": 6.6722
+      },
+      "walaupun": {
+        "w": 0.7049,
+        "idf": 5.979
+      },
+      "pelaksanaan": {
+        "w": 0.7018,
+        "idf": 6.79
+      },
+      "organisasi": {
+        "w": 0.6975,
+        "idf": 6.3845
+      },
+      "melakukan": {
+        "w": 0.6859,
+        "idf": 5.3141
+      },
+      "audit": {
+        "w": 0.6858,
+        "idf": 6.4715
+      },
+      "adanya": {
+        "w": 0.6856,
+        "idf": 5.4037
+      },
+      "sampai selesai": {
+        "w": 0.6846,
+        "idf": 6.9235
+      },
+      "menjelaskan kepada": {
+        "w": 0.6832,
+        "idf": 6.4715
+      },
+      "memastikan seluruh": {
+        "w": 0.6827,
+        "idf": 7.26
+      },
+      "siap": {
+        "w": 0.6795,
+        "idf": 5.7339
+      },
+      "berbagi": {
+        "w": 0.6761,
+        "idf": 6.9235
+      },
+      "sambil mengusulkan": {
+        "w": 0.6733,
+        "idf": 6.9235
+      },
+      "surat": {
+        "w": 0.6711,
+        "idf": 5.7339
+      },
+      "sop": {
+        "w": 0.6701,
+        "idf": 7.26
+      },
+      "berwenang": {
+        "w": 0.6684,
+        "idf": 7.0776
+      },
+      "memberikan dukungan": {
+        "w": 0.6681,
+        "idf": 7.26
+      },
+      "bertahan": {
+        "w": 0.6672,
+        "idf": 7.0776
+      },
+      "berita acara": {
+        "w": 0.6669,
+        "idf": 5.979
+      },
+      "untuk setiap": {
+        "w": 0.6666,
+        "idf": 7.26
+      },
+      "memilah": {
+        "w": 0.6638,
+        "idf": 6.79
+      },
+      "yang sesuai": {
+        "w": 0.6601,
+        "idf": 6.5668
+      },
+      "di laporan": {
+        "w": 0.6592,
+        "idf": 6.6722
+      },
+      "berlatih": {
+        "w": 0.6581,
+        "idf": 6.9235
+      },
+      "dan mengabari": {
+        "w": 0.6579,
+        "idf": 6.9235
+      },
+      "situasi": {
+        "w": 0.6569,
+        "idf": 5.925
+      },
+      "tanggapan": {
+        "w": 0.6506,
+        "idf": 7.26
+      },
+      "tingkat": {
+        "w": 0.6485,
+        "idf": 6.9235
+      },
+      "mendaftarkan": {
+        "w": 0.6482,
+        "idf": 7.26
+      },
+      "empat": {
+        "w": 0.6456,
+        "idf": 7.26
+      },
+      "disertai": {
+        "w": 0.6446,
+        "idf": 6.0362
+      },
+      "format": {
+        "w": 0.6433,
+        "idf": 6.0968
+      },
+      "lalu mengirim": {
+        "w": 0.6406,
+        "idf": 6.6722
+      },
+      "jawaban": {
+        "w": 0.6359,
+        "idf": 5.8737
+      },
+      "ringkasan": {
+        "w": 0.6311,
+        "idf": 5.8249
+      },
+      "menyepakati": {
+        "w": 0.63,
+        "idf": 6.1614
+      },
+      "itu juga": {
+        "w": 0.6292,
+        "idf": 6.9235
+      },
+      "pekerjaan": {
+        "w": 0.6284,
+        "idf": 4.1873
+      },
+      "lebih dahulu": {
+        "w": 0.6255,
+        "idf": 6.3045
+      },
+      "mendaftar": {
+        "w": 0.6252,
+        "idf": 6.2303
+      },
+      "menawarkan bantuan": {
+        "w": 0.6241,
+        "idf": 6.4715
+      },
+      "serah terima": {
+        "w": 0.6231,
+        "idf": 6.79
+      },
+      "serah": {
+        "w": 0.6231,
+        "idf": 6.79
+      },
+      "mendampingi": {
+        "w": 0.622,
+        "idf": 6.5668
+      },
+      "pedoman": {
+        "w": 0.6196,
+        "idf": 5.8737
+      },
+      "saya akan": {
+        "w": 0.6175,
+        "idf": 6.3045
+      },
+      "kualitas": {
+        "w": 0.6144,
+        "idf": 6.3845
+      },
+      "dan menunjukkan": {
+        "w": 0.6138,
+        "idf": 7.26
+      },
+      "dibutuhkan": {
+        "w": 0.6132,
+        "idf": 6.6722
+      },
+      "cadangan": {
+        "w": 0.6112,
+        "idf": 6.0362
+      },
+      "mengikuti pelatihan": {
+        "w": 0.609,
+        "idf": 6.3045
+      },
+      "dan menuliskan": {
+        "w": 0.6044,
+        "idf": 7.26
+      },
+      "karena": {
+        "w": -4.1666,
+        "idf": 3.0493
+      },
+      "agar": {
+        "w": -2.1233,
+        "idf": 2.6041
+      },
+      "saya": {
+        "w": -1.7629,
+        "idf": 2.5559
+      },
+      "sebagai": {
+        "w": -1.553,
+        "idf": 4.1245
+      },
+      "ada": {
+        "w": -1.1423,
+        "idf": 4.4386
+      },
+      "membiarkan": {
+        "w": -1.1333,
+        "idf": 4.7105
+      },
+      "lengkap": {
+        "w": -1.1237,
+        "idf": 5.0852
+      },
+      "lama": {
+        "w": -1.1109,
+        "idf": 4.7919
+      },
+      "supaya": {
+        "w": -1.0847,
+        "idf": 5.3141
+      },
+      "bukan": {
+        "w": -1.0647,
+        "idf": 5.4354
+      },
+      "tidak": {
+        "w": -1.0627,
+        "idf": 2.9917
+      },
+      "berhasil": {
+        "w": -1.0294,
+        "idf": 6.5668
+      },
+      "meninggalkan": {
+        "w": -1.0179,
+        "idf": 6.9235
+      },
+      "sudah": {
+        "w": -1.0158,
+        "idf": 4.1599
+      },
+      "tahun": {
+        "w": -1.0069,
+        "idf": 5.2585
+      },
+      "peserta": {
+        "w": -0.9867,
+        "idf": 3.8858
+      },
+      "tinggi": {
+        "w": -0.9743,
+        "idf": 6.6722
+      },
+      "menunggu": {
+        "w": -0.9714,
+        "idf": 4.0987
+      },
+      "terlihat": {
+        "w": -0.9682,
+        "idf": 5.4682
+      },
+      "mengubah": {
+        "w": -0.9676,
+        "idf": 5.8249
+      },
+      "menyalahkan": {
+        "w": -0.9669,
+        "idf": 6.9235
+      },
+      "sering": {
+        "w": -0.9615,
+        "idf": 6.2303
+      },
+      "menolak tugas": {
+        "w": -0.9559,
+        "idf": 6.4715
+      },
+      "sangat": {
+        "w": -0.9528,
+        "idf": 6.5668
+      },
+      "rusak": {
+        "w": -0.9478,
+        "idf": 6.9235
+      },
+      "ketika": {
+        "w": -0.9419,
+        "idf": 6.0968
+      },
+      "membocorkan": {
+        "w": -0.9396,
+        "idf": 7.0776
+      },
+      "program": {
+        "w": -0.9259,
+        "idf": 6.4715
+      },
+      "itu karena": {
+        "w": -0.9138,
+        "idf": 5.2058
+      },
+      "ikut": {
+        "w": -0.8971,
+        "idf": 5.1558
+      },
+      "menyimpan": {
+        "w": -0.8962,
+        "idf": 5.4037
+      },
+      "tahun lalu": {
+        "w": -0.8955,
+        "idf": 6.1614
+      },
+      "lain": {
+        "w": -0.8653,
+        "idf": 3.7695
+      },
+      "keras": {
+        "w": -0.8647,
+        "idf": 6.3045
+      },
+      "tanpa": {
+        "w": -0.8581,
+        "idf": 3.3519
+      },
+      "dipelajari": {
+        "w": -0.85,
+        "idf": 7.0776
+      },
+      "mengajukan keberatan": {
+        "w": -0.8447,
+        "idf": 6.9235
+      },
+      "seluruh": {
+        "w": -0.8446,
+        "idf": 4.0174
+      },
+      "yakin": {
+        "w": -0.8234,
+        "idf": 6.79
+      },
+      "sempat": {
+        "w": -0.8154,
+        "idf": 6.3045
+      },
+      "saja": {
+        "w": -0.8138,
+        "idf": 4.7751
+      },
+      "karena merasa": {
+        "w": -0.8134,
+        "idf": 6.3045
+      },
+      "langsung": {
+        "w": -0.7984,
+        "idf": 4.4627
+      },
+      "pegawai": {
+        "w": -0.7983,
+        "idf": 4.3696
+      },
+      "seolah": {
+        "w": -0.7965,
+        "idf": 7.26
+      },
+      "menerbitkan": {
+        "w": -0.794,
+        "idf": 7.0776
+      },
+      "meminta peserta": {
+        "w": -0.7937,
+        "idf": 6.0362
+      },
+      "dan menyerahkan": {
+        "w": -0.7878,
+        "idf": 5.8249
+      },
+      "namanya": {
+        "w": -0.7852,
+        "idf": 7.0776
+      },
+      "banyak": {
+        "w": -0.7741,
+        "idf": 5.5021
+      },
+      "kembali": {
+        "w": -0.7706,
+        "idf": 4.4874
+      },
+      "menurutnya": {
+        "w": -0.7606,
+        "idf": 7.0776
+      },
+      "besar": {
+        "w": -0.7541,
+        "idf": 6.1614
+      },
+      "sesuai saran": {
+        "w": -0.7509,
+        "idf": 6.79
+      },
+      "pulang": {
+        "w": -0.7423,
+        "idf": 5.925
+      },
+      "memakai": {
+        "w": -0.7404,
+        "idf": 4.4874
+      },
+      "pekerjaan lain": {
+        "w": -0.7396,
+        "idf": 7.26
+      },
+      "menyatakan": {
+        "w": -0.7388,
+        "idf": 5.979
+      },
+      "berikutnya": {
+        "w": -0.7387,
+        "idf": 4.8264
+      },
+      "tetangga": {
+        "w": -0.7378,
+        "idf": 7.0776
+      },
+      "administratif": {
+        "w": -0.7302,
+        "idf": 7.26
+      },
+      "kelak": {
+        "w": -0.7264,
+        "idf": 7.0776
+      },
+      "nanti": {
+        "w": -0.7203,
+        "idf": 5.5736
+      },
+      "hanya": {
+        "w": -0.7122,
+        "idf": 4.8621
+      },
+      "bermasalah": {
+        "w": -0.7052,
+        "idf": 6.79
+      },
+      "demi": {
+        "w": -0.7049,
+        "idf": 5.8737
+      },
+      "lebih banyak": {
+        "w": -0.6985,
+        "idf": 6.6722
+      },
+      "menyetujui": {
+        "w": -0.6959,
+        "idf": 5.7339
+      },
+      "saya menyetujui": {
+        "w": -0.694,
+        "idf": 6.6722
+      },
+      "aman": {
+        "w": -0.6911,
+        "idf": 6.6722
+      },
+      "dan tidak": {
+        "w": -0.6862,
+        "idf": 5.3729
+      },
+      "kurang": {
+        "w": -0.6848,
+        "idf": 6.1614
+      },
+      "selama": {
+        "w": -0.6836,
+        "idf": 4.8804
+      },
+      "dengan jumlah": {
+        "w": -0.683,
+        "idf": 6.79
+      },
+      "mereda": {
+        "w": -0.6807,
+        "idf": 7.26
+      },
+      "saya memakai": {
+        "w": -0.6765,
+        "idf": 6.6722
+      },
+      "mengerjakan": {
+        "w": -0.6745,
+        "idf": 4.6353
+      },
+      "setelah": {
+        "w": -0.6728,
+        "idf": 4.1966
+      },
+      "dan menyatakan": {
+        "w": -0.6666,
+        "idf": 6.9235
+      },
+      "ketentuan": {
+        "w": -0.6654,
+        "idf": 6.3045
+      },
+      "sepenuhnya": {
+        "w": -0.6644,
+        "idf": 6.1614
+      },
+      "media": {
+        "w": -0.6641,
+        "idf": 5.8737
+      },
+      "dekat": {
+        "w": -0.6628,
+        "idf": 6.3845
+      },
+      "tersebut untuk": {
+        "w": -0.6612,
+        "idf": 6.5668
+      },
+      "tersebut dengan": {
+        "w": -0.6611,
+        "idf": 6.0968
+      },
+      "bisa membantu": {
+        "w": -0.6598,
+        "idf": 7.26
+      },
+      "membandingkan jumlah": {
+        "w": -0.6593,
+        "idf": 6.3045
+      },
+      "dipilih": {
+        "w": -0.6586,
+        "idf": 6.9235
+      },
+      "mengabaikan": {
+        "w": -0.6566,
+        "idf": 5.979
+      },
+      "sesuai dengan": {
+        "w": -0.6549,
+        "idf": 6.9235
+      },
+      "kerja yang": {
+        "w": -0.6539,
+        "idf": 6.5668
+      },
+      "dengan catatan": {
+        "w": -0.6513,
+        "idf": 6.4715
+      },
+      "adanya karena": {
+        "w": -0.6507,
+        "idf": 7.0776
+      },
+      "memang": {
+        "w": -0.6487,
+        "idf": 5.8249
+      },
+      "sesuai permintaan": {
+        "w": -0.6454,
+        "idf": 6.3845
+      },
+      "tenggat": {
+        "w": -0.6452,
+        "idf": 5.2859
+      },
+      "dan menawarkan": {
+        "w": -0.6443,
+        "idf": 6.9235
+      },
+      "rekan tanpa": {
+        "w": -0.6422,
+        "idf": 7.26
+      },
+      "kegiatan berikutnya": {
+        "w": -0.632,
+        "idf": 7.26
+      },
+      "kecil": {
+        "w": -0.6311,
+        "idf": 6.0362
+      },
+      "publik": {
+        "w": -0.6278,
+        "idf": 5.6505
+      },
+      "itu untuk": {
+        "w": -0.623,
+        "idf": 6.9235
+      },
+      "depan": {
+        "w": -0.6225,
+        "idf": 4.8264
+      },
+      "tanpa menyampaikan": {
+        "w": -0.62,
+        "idf": 6.79
+      },
+      "untuk mengerjakan": {
+        "w": -0.6168,
+        "idf": 7.0776
+      },
+      "sebagai dasar": {
+        "w": -0.6162,
+        "idf": 6.4715
+      },
+      "tambahan": {
+        "w": -0.6121,
+        "idf": 5.2585
+      },
+      "meminta anggota": {
+        "w": -0.6117,
+        "idf": 6.6722
+      },
+      "tidak pernah": {
+        "w": -0.6114,
+        "idf": 6.9235
+      },
+      "meloloskan": {
+        "w": -0.6106,
+        "idf": 6.9235
+      },
+      "ketidaksesuaian": {
+        "w": -0.6085,
+        "idf": 7.0776
+      },
+      "mendukung": {
+        "w": -0.6084,
+        "idf": 6.9235
+      },
+      "bahwa": {
+        "w": -0.6082,
+        "idf": 3.6989
+      },
+      "dengan alasan": {
+        "w": -0.6063,
+        "idf": 7.26
+      },
+      "dengan angka": {
+        "w": -0.6058,
+        "idf": 6.9235
+      },
+      "daftar": {
+        "w": -0.6011,
+        "idf": 4.5653
+      },
+      "datang": {
+        "w": -0.5978,
+        "idf": 5.3729
+      },
+      "masa": {
+        "w": -0.5968,
+        "idf": 5.8737
+      },
+      "sanksi": {
+        "w": -0.593,
+        "idf": 7.26
+      },
+      "pekerjaan yang": {
+        "w": -0.5923,
+        "idf": 6.3045
+      },
+      "perhatian": {
+        "w": -0.5908,
+        "idf": 6.9235
+      },
+      "jalan": {
+        "w": -0.5893,
+        "idf": 6.6722
+      },
+      "tersebut": {
+        "w": -0.5886,
+        "idf": 3.3242
+      },
+      "memberinya": {
+        "w": -0.5864,
+        "idf": 7.26
+      },
+      "pengambilan": {
+        "w": -0.5826,
+        "idf": 7.26
+      }
+    }
+  },
+  "TKP-SOSBUD": {
+    "n_soal": 482,
+    "cv_top1_s5_web250": 67.0,
+    "cv_top1_45_web250": 83.4,
+    "terms": {
+      "dan": {
+        "w": 3.223,
+        "idf": 2.064
+      },
+      "mengajak": {
+        "w": 2.8366,
+        "idf": 3.7574
+      },
+      "lalu": {
+        "w": 1.9811,
+        "idf": 3.9436
+      },
+      "menjelaskan": {
+        "w": 1.7221,
+        "idf": 3.9595
+      },
+      "serta": {
+        "w": 1.4126,
+        "idf": 5.5297
+      },
+      "bersama": {
+        "w": 1.3647,
+        "idf": 3.7316
+      },
+      "perwakilan": {
+        "w": 1.3503,
+        "idf": 5.6523
+      },
+      "menanyakan": {
+        "w": 1.288,
+        "idf": 4.5537
+      },
+      "sambil": {
+        "w": 1.2578,
+        "idf": 4.9592
+      },
+      "menghormati": {
+        "w": 1.2412,
+        "idf": 5.3866
+      },
+      "dan mengajak": {
+        "w": 1.0982,
+        "idf": 5.4205
+      },
+      "mengingatkan rekan": {
+        "w": 1.073,
+        "idf": 6.3029
+      },
+      "menyepakati": {
+        "w": 1.0125,
+        "idf": 5.5297
+      },
+      "mengusulkan": {
+        "w": 0.9988,
+        "idf": 3.9756
+      },
+      "secara pribadi": {
+        "w": 0.9779,
+        "idf": 5.3866
+      },
+      "dan menjelaskan": {
+        "w": 0.9702,
+        "idf": 5.7921
+      },
+      "makna": {
+        "w": 0.9695,
+        "idf": 5.5689
+      },
+      "menyusun": {
+        "w": 0.9653,
+        "idf": 5.4205
+      },
+      "berhenti": {
+        "w": 0.9632,
+        "idf": 5.4205
+      },
+      "memastikan": {
+        "w": 0.939,
+        "idf": 5.8434
+      },
+      "yang": {
+        "w": 0.9358,
+        "idf": 2.2072
+      },
+      "sesi": {
+        "w": 0.9282,
+        "idf": 5.7921
+      },
+      "beserta": {
+        "w": 0.9146,
+        "idf": 6.7084
+      },
+      "berusaha": {
+        "w": 0.9144,
+        "idf": 5.8434
+      },
+      "lokasi": {
+        "w": 0.9127,
+        "idf": 5.5689
+      },
+      "dan menyesuaikan": {
+        "w": 0.8954,
+        "idf": 6.7084
+      },
+      "yang bisa": {
+        "w": 0.8922,
+        "idf": 5.7921
+      },
+      "mengingatkan": {
+        "w": 0.8897,
+        "idf": 4.7988
+      },
+      "meminta rekan": {
+        "w": 0.8764,
+        "idf": 5.6097
+      },
+      "kedua": {
+        "w": 0.857,
+        "idf": 3.8678
+      },
+      "peran": {
+        "w": 0.8533,
+        "idf": 6.2228
+      },
+      "dalam bahasa": {
+        "w": 0.8488,
+        "idf": 6.3029
+      },
+      "tambahan": {
+        "w": 0.8407,
+        "idf": 5.6968
+      },
+      "kolaborasi": {
+        "w": 0.8219,
+        "idf": 6.3029
+      },
+      "menawarkan": {
+        "w": 0.8092,
+        "idf": 4.9376
+      },
+      "namun": {
+        "w": 0.8046,
+        "idf": 6.7084
+      },
+      "ibadah": {
+        "w": 0.799,
+        "idf": 5.4556
+      },
+      "dan mencatat": {
+        "w": 0.7944,
+        "idf": 6.5906
+      },
+      "kesepakatan": {
+        "w": 0.7839,
+        "idf": 6.4852
+      },
+      "membahas": {
+        "w": 0.7781,
+        "idf": 5.0501
+      },
+      "pada atasan": {
+        "w": 0.7771,
+        "idf": 6.996
+      },
+      "mempertemukan": {
+        "w": 0.7727,
+        "idf": 6.1487
+      },
+      "sesuai": {
+        "w": 0.7704,
+        "idf": 4.2028
+      },
+      "tertentu": {
+        "w": 0.7646,
+        "idf": 6.4852
+      },
+      "itu bisa": {
+        "w": 0.7591,
+        "idf": 7.1784
+      },
+      "mulai": {
+        "w": 0.754,
+        "idf": 5.8434
+      },
+      "kebutuhan": {
+        "w": 0.7465,
+        "idf": 5.4556
+      },
+      "bentuk": {
+        "w": 0.7433,
+        "idf": 5.6097
+      },
+      "membuka": {
+        "w": 0.7278,
+        "idf": 5.6968
+      },
+      "harmonis": {
+        "w": 0.7228,
+        "idf": 7.1784
+      },
+      "kampanye": {
+        "w": 0.7216,
+        "idf": 6.8419
+      },
+      "mengambil": {
+        "w": 0.715,
+        "idf": 5.8974
+      },
+      "mendorong": {
+        "w": 0.7047,
+        "idf": 5.7921
+      },
+      "terbuka": {
+        "w": 0.6975,
+        "idf": 5.2913
+      },
+      "menata": {
+        "w": 0.6947,
+        "idf": 6.8419
+      },
+      "simbol": {
+        "w": 0.6884,
+        "idf": 6.8419
+      },
+      "yang boleh": {
+        "w": 0.6871,
+        "idf": 6.8419
+      },
+      "menegur rekan": {
+        "w": 0.6857,
+        "idf": 6.4852
+      },
+      "memindahkan": {
+        "w": 0.6849,
+        "idf": 5.9546
+      },
+      "sore": {
+        "w": 0.6833,
+        "idf": 6.2228
+      },
+      "sekaligus": {
+        "w": 0.683,
+        "idf": 5.8434
+      },
+      "dalam rapat": {
+        "w": 0.6803,
+        "idf": 6.1487
+      },
+      "latar": {
+        "w": 0.6779,
+        "idf": 6.5906
+      },
+      "membandingkan": {
+        "w": 0.6765,
+        "idf": 6.996
+      },
+      "dan mengingatkan": {
+        "w": 0.6759,
+        "idf": 6.996
+      },
+      "menanggapi": {
+        "w": 0.6746,
+        "idf": 6.2228
+      },
+      "semua warga": {
+        "w": 0.6725,
+        "idf": 6.0152
+      },
+      "menggeser": {
+        "w": 0.6718,
+        "idf": 6.3899
+      },
+      "lalu mengajak": {
+        "w": 0.6715,
+        "idf": 6.3899
+      },
+      "rt": {
+        "w": 0.6701,
+        "idf": 5.0036
+      },
+      "saya menanyakan": {
+        "w": 0.668,
+        "idf": 6.3899
+      },
+      "unsur": {
+        "w": 0.6654,
+        "idf": 6.4852
+      },
+      "tetapi": {
+        "w": 0.66,
+        "idf": 5.5689
+      },
+      "menghubungi": {
+        "w": 0.6572,
+        "idf": 6.5906
+      },
+      "menambahkan": {
+        "w": 0.656,
+        "idf": 5.6523
+      },
+      "dan menyampaikan": {
+        "w": 0.6556,
+        "idf": 6.3899
+      },
+      "rekan berhenti": {
+        "w": 0.6551,
+        "idf": 7.1784
+      },
+      "semangat": {
+        "w": 0.6544,
+        "idf": 6.8419
+      },
+      "memberi": {
+        "w": 0.6457,
+        "idf": 4.3334
+      },
+      "secara": {
+        "w": 0.6361,
+        "idf": 3.7639
+      },
+      "target": {
+        "w": 0.6356,
+        "idf": 7.1784
+      },
+      "agar lebih": {
+        "w": 0.634,
+        "idf": 5.6097
+      },
+      "meluruskan": {
+        "w": 0.6245,
+        "idf": 6.996
+      },
+      "mengajaknya": {
+        "w": 0.623,
+        "idf": 6.0797
+      },
+      "pegawai di": {
+        "w": 0.6225,
+        "idf": 7.1784
+      },
+      "bukan": {
+        "w": 0.6191,
+        "idf": 5.2913
+      },
+      "yang tetap": {
+        "w": 0.6127,
+        "idf": 6.7084
+      },
+      "dan menanyakan": {
+        "w": 0.6117,
+        "idf": 6.996
+      },
+      "tanpa mengurangi": {
+        "w": 0.6089,
+        "idf": 7.1784
+      },
+      "hukum": {
+        "w": 0.6068,
+        "idf": 6.3029
+      },
+      "dengan baik": {
+        "w": 0.6015,
+        "idf": 5.7921
+      },
+      "itu dan": {
+        "w": 0.5974,
+        "idf": 5.6523
+      },
+      "mekanisme": {
+        "w": 0.5953,
+        "idf": 6.996
+      },
+      "setempat": {
+        "w": 0.5948,
+        "idf": 4.8366
+      },
+      "penyelesaian": {
+        "w": 0.5941,
+        "idf": 6.4852
+      },
+      "bersama dan": {
+        "w": 0.5938,
+        "idf": 6.4852
+      },
+      "dan menawarkan": {
+        "w": 0.5937,
+        "idf": 6.2228
+      },
+      "setiap": {
+        "w": 0.5925,
+        "idf": 4.0964
+      },
+      "setara": {
+        "w": 0.5891,
+        "idf": 6.996
+      },
+      "melepas": {
+        "w": 0.5871,
+        "idf": 6.8419
+      },
+      "sebelum": {
+        "w": 0.5866,
+        "idf": 4.2131
+      },
+      "etika": {
+        "w": 0.5842,
+        "idf": 6.8419
+      },
+      "mengajak warga": {
+        "w": 0.5817,
+        "idf": 5.7433
+      },
+      "tersedia": {
+        "w": 0.5807,
+        "idf": 6.5906
+      },
+      "anggota untuk": {
+        "w": 0.5779,
+        "idf": 7.1784
+      },
+      "bisa ikut": {
+        "w": 0.5779,
+        "idf": 6.2228
+      },
+      "menggantikan": {
+        "w": 0.5768,
+        "idf": 6.8419
+      },
+      "hormat": {
+        "w": 0.5767,
+        "idf": 6.996
+      },
+      "sopan": {
+        "w": 0.5746,
+        "idf": 5.7921
+      },
+      "identitas": {
+        "w": 0.5708,
+        "idf": 5.7921
+      },
+      "menanyakan tata": {
+        "w": 0.5683,
+        "idf": 6.996
+      },
+      "jalur": {
+        "w": 0.5675,
+        "idf": 6.1487
+      },
+      "penggunaan": {
+        "w": 0.5669,
+        "idf": 5.7433
+      },
+      "punya": {
+        "w": 0.5629,
+        "idf": 6.7084
+      },
+      "agar warga": {
+        "w": 0.5613,
+        "idf": 5.8974
+      },
+      "peserta dan": {
+        "w": 0.5612,
+        "idf": 6.5906
+      },
+      "belajar": {
+        "w": 0.5602,
+        "idf": 5.4556
+      },
+      "saling": {
+        "w": 0.5601,
+        "idf": 5.3221
+      },
+      "budaya dan": {
+        "w": 0.5595,
+        "idf": 6.8419
+      },
+      "mengajak keluarga": {
+        "w": 0.5574,
+        "idf": 7.1784
+      },
+      "menampilkan": {
+        "w": 0.5568,
+        "idf": 6.2228
+      },
+      "lintas": {
+        "w": 0.5566,
+        "idf": 6.7084
+      },
+      "merekam": {
+        "w": 0.5565,
+        "idf": 7.1784
+      },
+      "menjadwalkan": {
+        "w": 0.555,
+        "idf": 6.8419
+      },
+      "termasuk": {
+        "w": 0.5532,
+        "idf": 6.2228
+      },
+      "karena": {
+        "w": -3.7086,
+        "idf": 2.9797
+      },
+      "tidak": {
+        "w": -2.1853,
+        "idf": 2.7102
+      },
+      "saya": {
+        "w": -1.8504,
+        "idf": 2.5055
+      },
+      "itu karena": {
+        "w": -1.3252,
+        "idf": 4.7805
+      },
+      "dianggap": {
+        "w": -1.2708,
+        "idf": 5.0742
+      },
+      "sendiri": {
+        "w": -1.1901,
+        "idf": 4.0693
+      },
+      "keluhan": {
+        "w": -1.1862,
+        "idf": 6.2228
+      },
+      "menganggap": {
+        "w": -1.1705,
+        "idf": 6.1487
+      },
+      "memberikan": {
+        "w": -1.1517,
+        "idf": 4.7988
+      },
+      "agar mereka": {
+        "w": -1.1462,
+        "idf": 5.2614
+      },
+      "saya mengusulkan": {
+        "w": -1.1381,
+        "idf": 4.8175
+      },
+      "saya meminta": {
+        "w": -1.1308,
+        "idf": 4.3811
+      },
+      "lebih": {
+        "w": -1.0725,
+        "idf": 3.5303
+      },
+      "anda": {
+        "w": -1.0636,
+        "idf": 4.7988
+      },
+      "suasana": {
+        "w": -1.0577,
+        "idf": 5.1242
+      },
+      "menolak": {
+        "w": -1.0002,
+        "idf": 5.0266
+      },
+      "kantor": {
+        "w": -1.0002,
+        "idf": 4.4973
+      },
+      "tetap": {
+        "w": -0.9965,
+        "idf": 3.5199
+      },
+      "demi": {
+        "w": -0.9903,
+        "idf": 5.9546
+      },
+      "daerah": {
+        "w": -0.966,
+        "idf": 4.115
+      },
+      "berjalan": {
+        "w": -0.9619,
+        "idf": 5.6523
+      },
+      "ikut": {
+        "w": -0.9345,
+        "idf": 3.7379
+      },
+      "cepat": {
+        "w": -0.9302,
+        "idf": 5.6968
+      },
+      "agar suasana": {
+        "w": -0.9175,
+        "idf": 5.7921
+      },
+      "menyarankan": {
+        "w": -0.9137,
+        "idf": 4.1727
+      },
+      "yang sama": {
+        "w": -0.8961,
+        "idf": 5.2324
+      },
+      "sebaiknya": {
+        "w": -0.8946,
+        "idf": 6.1487
+      },
+      "biasa": {
+        "w": -0.8922,
+        "idf": 5.3221
+      },
+      "perlu": {
+        "w": -0.8908,
+        "idf": 4.9811
+      },
+      "mempertahankan": {
+        "w": -0.8814,
+        "idf": 5.3221
+      },
+      "menunggu": {
+        "w": -0.8715,
+        "idf": 4.9376
+      },
+      "saja": {
+        "w": -0.8654,
+        "idf": 4.7274
+      },
+      "dilakukan": {
+        "w": -0.8542,
+        "idf": 5.7433
+      },
+      "supaya": {
+        "w": -0.853,
+        "idf": 5.3221
+      },
+      "bahwa": {
+        "w": -0.851,
+        "idf": 3.8042
+      },
+      "terasa": {
+        "w": -0.843,
+        "idf": 6.5906
+      },
+      "telah": {
+        "w": -0.84,
+        "idf": 6.0797
+      },
+      "membiarkan": {
+        "w": -0.8324,
+        "idf": 4.4571
+      },
+      "pengunjung": {
+        "w": -0.8298,
+        "idf": 5.6523
+      },
+      "baru yang": {
+        "w": -0.825,
+        "idf": 6.5906
+      },
+      "agar": {
+        "w": -0.8222,
+        "idf": 2.1961
+      },
+      "menimbulkan": {
+        "w": -0.8114,
+        "idf": 5.4556
+      },
+      "dukungan": {
+        "w": -0.7892,
+        "idf": 6.0797
+      },
+      "warga yang": {
+        "w": -0.7877,
+        "idf": 4.8175
+      },
+      "mayoritas": {
+        "w": -0.7777,
+        "idf": 6.0152
+      },
+      "warga desa": {
+        "w": -0.7771,
+        "idf": 6.4852
+      },
+      "dan menghindari": {
+        "w": -0.7708,
+        "idf": 7.1784
+      },
+      "memilih": {
+        "w": -0.7659,
+        "idf": 4.7805
+      },
+      "tradisi": {
+        "w": -0.7648,
+        "idf": 5.2614
+      },
+      "alasan": {
+        "w": -0.7637,
+        "idf": 5.1769
+      },
+      "kekhawatiran": {
+        "w": -0.7624,
+        "idf": 6.996
+      },
+      "keyakinan": {
+        "w": -0.7588,
+        "idf": 5.9546
+      },
+      "demi menjaga": {
+        "w": -0.7553,
+        "idf": 6.7084
+      },
+      "usulkan": {
+        "w": -0.753,
+        "idf": 6.996
+      },
+      "kewajiban": {
+        "w": -0.7518,
+        "idf": 6.7084
+      },
+      "yang dilakukan": {
+        "w": -0.7492,
+        "idf": 6.8419
+      },
+      "tersebut secara": {
+        "w": -0.7481,
+        "idf": 6.8419
+      },
+      "terhadap": {
+        "w": -0.7463,
+        "idf": 5.1242
+      },
+      "pemerintah": {
+        "w": -0.7449,
+        "idf": 5.2913
+      },
+      "menyarankan warga": {
+        "w": -0.7421,
+        "idf": 6.4852
+      },
+      "sudah": {
+        "w": -0.7394,
+        "idf": 4.3451
+      },
+      "bekerja": {
+        "w": -0.7281,
+        "idf": 5.2614
+      },
+      "sikap": {
+        "w": -0.7194,
+        "idf": 5.8434
+      },
+      "swasta": {
+        "w": -0.7167,
+        "idf": 7.1784
+      },
+      "saja dan": {
+        "w": -0.7097,
+        "idf": 6.8419
+      },
+      "daerahnya": {
+        "w": -0.7021,
+        "idf": 6.996
+      },
+      "seperti biasa": {
+        "w": -0.7014,
+        "idf": 6.2228
+      },
+      "menyesuaikan diri": {
+        "w": -0.7011,
+        "idf": 5.7921
+      },
+      "sebagian besar": {
+        "w": -0.6981,
+        "idf": 6.1487
+      },
+      "keluarga tersebut": {
+        "w": -0.693,
+        "idf": 7.1784
+      },
+      "selalu": {
+        "w": -0.6882,
+        "idf": 6.4852
+      },
+      "fokus": {
+        "w": -0.6863,
+        "idf": 5.6968
+      },
+      "yang telah": {
+        "w": -0.6857,
+        "idf": 6.7084
+      },
+      "agama": {
+        "w": -0.6827,
+        "idf": 5.492
+      },
+      "mengingatkan bahwa": {
+        "w": -0.6805,
+        "idf": 7.1784
+      },
+      "pada hari": {
+        "w": -0.6763,
+        "idf": 6.3029
+      },
+      "meminta": {
+        "w": -0.6727,
+        "idf": 2.9797
+      },
+      "pertama": {
+        "w": -0.6723,
+        "idf": 6.4852
+      },
+      "berhak": {
+        "w": -0.6715,
+        "idf": 7.1784
+      },
+      "terbanyak": {
+        "w": -0.6698,
+        "idf": 6.996
+      },
+      "dengan alasan": {
+        "w": -0.6695,
+        "idf": 6.7084
+      },
+      "harus": {
+        "w": -0.6694,
+        "idf": 5.3538
+      },
+      "memakai": {
+        "w": -0.6687,
+        "idf": 4.444
+      },
+      "adat agar": {
+        "w": -0.6648,
+        "idf": 6.7084
+      },
+      "dari warga": {
+        "w": -0.6631,
+        "idf": 6.3029
+      },
+      "menentukan": {
+        "w": -0.6569,
+        "idf": 5.5297
+      },
+      "pendataan": {
+        "w": -0.6512,
+        "idf": 6.8419
+      },
+      "melarang": {
+        "w": -0.6505,
+        "idf": 6.7084
+      },
+      "pembagian": {
+        "w": -0.6487,
+        "idf": 6.0152
+      },
+      "lainnya": {
+        "w": -0.6462,
+        "idf": 5.9546
+      },
+      "di ruangan": {
+        "w": -0.6442,
+        "idf": 6.8419
+      },
+      "besar": {
+        "w": -0.644,
+        "idf": 5.6968
+      },
+      "warga": {
+        "w": -0.6421,
+        "idf": 2.7741
+      },
+      "komunitas lokal": {
+        "w": -0.6416,
+        "idf": 6.7084
+      },
+      "banyak": {
+        "w": -0.6399,
+        "idf": 5.2913
+      },
+      "proyek": {
+        "w": -0.6397,
+        "idf": 6.4852
+      },
+      "secara lebih": {
+        "w": -0.6316,
+        "idf": 6.8419
+      },
+      "menyindir": {
+        "w": -0.6302,
+        "idf": 6.996
+      },
+      "di dalam": {
+        "w": -0.6261,
+        "idf": 6.7084
+      },
+      "jumlah": {
+        "w": -0.6236,
+        "idf": 6.0797
+      },
+      "kepada tuan": {
+        "w": -0.619,
+        "idf": 6.7084
+      },
+      "berkurang": {
+        "w": -0.6181,
+        "idf": 6.8419
+      },
+      "mengajukan": {
+        "w": -0.6177,
+        "idf": 7.1784
+      },
+      "mengabaikan undangan": {
+        "w": -0.6167,
+        "idf": 7.1784
+      },
+      "dalam kegiatan": {
+        "w": -0.6158,
+        "idf": 6.5906
+      },
+      "sebelum acara": {
+        "w": -0.6153,
+        "idf": 6.8419
+      },
+      "cair": {
+        "w": -0.6149,
+        "idf": 6.8419
+      },
+      "tuan rumah": {
+        "w": -0.6133,
+        "idf": 5.8974
+      },
+      "tuan": {
+        "w": -0.6133,
+        "idf": 5.8974
+      },
+      "penting": {
+        "w": -0.6062,
+        "idf": 6.0152
+      },
+      "dinas": {
+        "w": -0.6003,
+        "idf": 6.5906
+      },
+      "dapat berjalan": {
+        "w": -0.599,
+        "idf": 7.1784
+      },
+      "di depan": {
+        "w": -0.5981,
+        "idf": 5.492
+      },
+      "biarkan": {
+        "w": -0.5969,
+        "idf": 6.0797
+      },
+      "adalah": {
+        "w": -0.5958,
+        "idf": 5.492
+      },
+      "segera": {
+        "w": -0.5939,
+        "idf": 5.3866
+      },
+      "hal": {
+        "w": -0.5937,
+        "idf": 5.5689
+      },
+      "gunakan": {
+        "w": -0.5916,
+        "idf": 6.5906
+      },
+      "hati": {
+        "w": -0.5864,
+        "idf": 6.4852
+      },
+      "melibatkan tokoh": {
+        "w": -0.5838,
+        "idf": 6.8419
+      },
+      "tetap memakai": {
+        "w": -0.583,
+        "idf": 5.9546
+      },
+      "mengenal": {
+        "w": -0.5747,
+        "idf": 5.7433
+      },
+      "semua orang": {
+        "w": -0.5741,
+        "idf": 6.8419
+      },
+      "usulan tersebut": {
+        "w": -0.574,
+        "idf": 6.996
+      },
+      "tertunda": {
+        "w": -0.5736,
+        "idf": 6.8419
+      }
+    }
+  },
+  "TKP-TIK": {
+    "n_soal": 466,
+    "cv_top1_s5_web250": 58.8,
+    "cv_top1_45_web250": 78.1,
+    "terms": {
+      "lalu": {
+        "w": 3.7556,
+        "idf": 2.7477
+      },
+      "dan": {
+        "w": 2.5188,
+        "idf": 1.9798
+      },
+      "resmi": {
+        "w": 1.793,
+        "idf": 3.9338
+      },
+      "mengingatkan": {
+        "w": 1.5422,
+        "idf": 5.3868
+      },
+      "data": {
+        "w": 1.4637,
+        "idf": 3.2246
+      },
+      "otomatis": {
+        "w": 1.4311,
+        "idf": 5.2277
+      },
+      "verifikasi": {
+        "w": 1.1812,
+        "idf": 5.8637
+      },
+      "panduan": {
+        "w": 1.1283,
+        "idf": 4.6432
+      },
+      "fitur": {
+        "w": 1.1131,
+        "idf": 5.0405
+      },
+      "pendampingan": {
+        "w": 1.088,
+        "idf": 5.9815
+      },
+      "mencocokkan": {
+        "w": 1.0687,
+        "idf": 5.1431
+      },
+      "menjelaskan": {
+        "w": 1.0542,
+        "idf": 4.5345
+      },
+      "mengajak": {
+        "w": 1.0199,
+        "idf": 5.8096
+      },
+      "mendampingi": {
+        "w": 1.0105,
+        "idf": 5.9208
+      },
+      "agar pegawai": {
+        "w": 1.0048,
+        "idf": 6.2691
+      },
+      "singkat": {
+        "w": 0.996,
+        "idf": 5.8096
+      },
+      "menguji": {
+        "w": 0.9912,
+        "idf": 5.3201
+      },
+      "mempelajari": {
+        "w": 0.9831,
+        "idf": 5.3868
+      },
+      "mengaktifkan": {
+        "w": 0.9647,
+        "idf": 5.8096
+      },
+      "menelusuri": {
+        "w": 0.9589,
+        "idf": 5.9815
+      },
+      "dukungan": {
+        "w": 0.9512,
+        "idf": 6.6746
+      },
+      "membuat": {
+        "w": 0.95,
+        "idf": 4.4636
+      },
+      "uji": {
+        "w": 0.9255,
+        "idf": 5.2277
+      },
+      "cadangan": {
+        "w": 0.925,
+        "idf": 5.6186
+      },
+      "di komputer": {
+        "w": 0.9165,
+        "idf": 6.3562
+      },
+      "mencoba": {
+        "w": 0.8996,
+        "idf": 4.8028
+      },
+      "berbagi": {
+        "w": 0.8972,
+        "idf": 5.7583
+      },
+      "dengan": {
+        "w": 0.8875,
+        "idf": 3.0469
+      },
+      "mengusulkan": {
+        "w": 0.8561,
+        "idf": 4.9254
+      },
+      "menetapkan": {
+        "w": 0.8534,
+        "idf": 6.3562
+      },
+      "memakainya": {
+        "w": 0.8518,
+        "idf": 6.115
+      },
+      "klarifikasi": {
+        "w": 0.8348,
+        "idf": 6.2691
+      },
+      "agar tetap": {
+        "w": 0.8342,
+        "idf": 6.9623
+      },
+      "memeriksa": {
+        "w": 0.8218,
+        "idf": 3.8789
+      },
+      "tersebut dan": {
+        "w": 0.8206,
+        "idf": 5.8637
+      },
+      "tiap": {
+        "w": 0.8041,
+        "idf": 4.9929
+      },
+      "melaporkan": {
+        "w": 0.8012,
+        "idf": 4.2002
+      },
+      "melakukan": {
+        "w": 0.7931,
+        "idf": 4.9039
+      },
+      "pengelola": {
+        "w": 0.7856,
+        "idf": 5.8637
+      },
+      "peraturan": {
+        "w": 0.7824,
+        "idf": 6.8081
+      },
+      "dan membantu": {
+        "w": 0.7808,
+        "idf": 6.6746
+      },
+      "berlatih": {
+        "w": 0.7768,
+        "idf": 6.3562
+      },
+      "saya membatasi": {
+        "w": 0.7762,
+        "idf": 6.3562
+      },
+      "memandu": {
+        "w": 0.7647,
+        "idf": 6.2691
+      },
+      "menghubungi": {
+        "w": 0.764,
+        "idf": 4.9699
+      },
+      "tujuan": {
+        "w": 0.7556,
+        "idf": 6.115
+      },
+      "dipindai": {
+        "w": 0.7461,
+        "idf": 7.1446
+      },
+      "sebelum": {
+        "w": 0.7431,
+        "idf": 3.6851
+      },
+      "langsung": {
+        "w": 0.7417,
+        "idf": 4.2542
+      },
+      "menyediakan": {
+        "w": 0.7369,
+        "idf": 5.8096
+      },
+      "bertahap": {
+        "w": 0.7365,
+        "idf": 6.2691
+      },
+      "kecil": {
+        "w": 0.7311,
+        "idf": 5.7583
+      },
+      "mengatur": {
+        "w": 0.7288,
+        "idf": 5.7095
+      },
+      "penggunaan aplikasi": {
+        "w": 0.7231,
+        "idf": 6.6746
+      },
+      "grup agar": {
+        "w": 0.7175,
+        "idf": 6.3562
+      },
+      "melapor": {
+        "w": 0.7145,
+        "idf": 5.7583
+      },
+      "berdasarkan": {
+        "w": 0.6957,
+        "idf": 5.5352
+      },
+      "kendala yang": {
+        "w": 0.6955,
+        "idf": 6.9623
+      },
+      "surat yang": {
+        "w": 0.6943,
+        "idf": 6.5568
+      },
+      "arahan": {
+        "w": 0.6904,
+        "idf": 6.4515
+      },
+      "luring": {
+        "w": 0.6803,
+        "idf": 6.6746
+      },
+      "yang tersedia": {
+        "w": 0.6778,
+        "idf": 5.9815
+      },
+      "mengecek": {
+        "w": 0.6775,
+        "idf": 6.046
+      },
+      "internal": {
+        "w": 0.6718,
+        "idf": 5.7095
+      },
+      "siswa agar": {
+        "w": 0.6696,
+        "idf": 7.1446
+      },
+      "yang telah": {
+        "w": 0.662,
+        "idf": 6.3562
+      },
+      "dan memberikan": {
+        "w": 0.661,
+        "idf": 6.2691
+      },
+      "dan memastikan": {
+        "w": 0.6603,
+        "idf": 6.6746
+      },
+      "kepada atasan": {
+        "w": 0.6591,
+        "idf": 4.9474
+      },
+      "menutup": {
+        "w": 0.6536,
+        "idf": 5.3201
+      },
+      "misal": {
+        "w": 0.6456,
+        "idf": 7.1446
+      },
+      "bank": {
+        "w": 0.6454,
+        "idf": 6.3562
+      },
+      "audit": {
+        "w": 0.6405,
+        "idf": 5.8096
+      },
+      "siang": {
+        "w": 0.6383,
+        "idf": 6.8081
+      },
+      "langkah": {
+        "w": 0.638,
+        "idf": 5.3868
+      },
+      "penyimpanan": {
+        "w": 0.6371,
+        "idf": 5.6186
+      },
+      "serta": {
+        "w": 0.6352,
+        "idf": 5.3201
+      },
+      "lalu mencocokkan": {
+        "w": 0.6348,
+        "idf": 6.3562
+      },
+      "manfaat": {
+        "w": 0.633,
+        "idf": 6.5568
+      },
+      "membuat satu": {
+        "w": 0.6317,
+        "idf": 6.8081
+      },
+      "konteks": {
+        "w": 0.6292,
+        "idf": 6.9623
+      },
+      "titik": {
+        "w": 0.6291,
+        "idf": 7.1446
+      },
+      "nomor antrean": {
+        "w": 0.6216,
+        "idf": 7.1446
+      },
+      "menyusun": {
+        "w": 0.6202,
+        "idf": 5.0905
+      },
+      "lokal": {
+        "w": 0.6173,
+        "idf": 5.663
+      },
+      "fakta": {
+        "w": 0.6162,
+        "idf": 6.9623
+      },
+      "sumber": {
+        "w": 0.6156,
+        "idf": 5.7095
+      },
+      "segera melaporkan": {
+        "w": 0.6135,
+        "idf": 6.9623
+      },
+      "lalu mencoba": {
+        "w": 0.6096,
+        "idf": 6.9623
+      },
+      "lalu mendampingi": {
+        "w": 0.6043,
+        "idf": 6.9623
+      },
+      "daring": {
+        "w": 0.6038,
+        "idf": 4.8622
+      },
+      "mengajak rekan": {
+        "w": 0.6037,
+        "idf": 6.5568
+      },
+      "lewat": {
+        "w": 0.6015,
+        "idf": 4.3114
+      },
+      "terapkan": {
+        "w": 0.6008,
+        "idf": 6.046
+      },
+      "masa": {
+        "w": 0.5996,
+        "idf": 6.115
+      },
+      "transparansi": {
+        "w": 0.5993,
+        "idf": 6.5568
+      },
+      "berlisensi": {
+        "w": 0.5958,
+        "idf": 7.1446
+      },
+      "semua anggota": {
+        "w": 0.5947,
+        "idf": 6.5568
+      },
+      "khusus untuk": {
+        "w": 0.5916,
+        "idf": 6.6746
+      },
+      "tidak hanya": {
+        "w": 0.5906,
+        "idf": 7.1446
+      },
+      "yang datang": {
+        "w": 0.59,
+        "idf": 7.1446
+      },
+      "hingga": {
+        "w": 0.5874,
+        "idf": 5.5352
+      },
+      "lalu membagikan": {
+        "w": 0.5872,
+        "idf": 6.3562
+      },
+      "teknis": {
+        "w": 0.5835,
+        "idf": 5.7095
+      },
+      "hasilnya": {
+        "w": 0.5818,
+        "idf": 5.3201
+      },
+      "melaporkan surel": {
+        "w": 0.5796,
+        "idf": 7.1446
+      },
+      "lalu mengumumkan": {
+        "w": 0.5767,
+        "idf": 6.8081
+      },
+      "mengeluarkan": {
+        "w": 0.5747,
+        "idf": 6.5568
+      },
+      "kanal": {
+        "w": 0.5736,
+        "idf": 5.7583
+      },
+      "dan melaporkan": {
+        "w": 0.571,
+        "idf": 6.3562
+      },
+      "itu lalu": {
+        "w": 0.5706,
+        "idf": 5.7095
+      },
+      "palsu": {
+        "w": 0.5697,
+        "idf": 6.8081
+      },
+      "mekanisme": {
+        "w": 0.5688,
+        "idf": 6.4515
+      },
+      "contoh": {
+        "w": 0.5656,
+        "idf": 5.663
+      },
+      "ditandatangani": {
+        "w": 0.565,
+        "idf": 6.9623
+      },
+      "mulai": {
+        "w": 0.5645,
+        "idf": 5.4582
+      },
+      "gabungan": {
+        "w": 0.5638,
+        "idf": 7.1446
+      },
+      "menolak meminjamkan": {
+        "w": 0.5623,
+        "idf": 7.1446
+      },
+      "dan mengusulkan": {
+        "w": 0.5606,
+        "idf": 6.6746
+      },
+      "menghapus berkas": {
+        "w": 0.5585,
+        "idf": 6.6746
+      },
+      "mahir": {
+        "w": 0.5579,
+        "idf": 6.6746
+      },
+      "ke atasan": {
+        "w": 0.5509,
+        "idf": 6.6746
+      },
+      "ke tim": {
+        "w": 0.5503,
+        "idf": 5.7583
+      },
+      "melaporkannya": {
+        "w": 0.5467,
+        "idf": 6.9623
+      },
+      "perangkat": {
+        "w": 0.5467,
+        "idf": 5.0905
+      },
+      "karena": {
+        "w": -4.5937,
+        "idf": 3.2246
+      },
+      "saya": {
+        "w": -2.5327,
+        "idf": 2.4315
+      },
+      "agar": {
+        "w": -1.7251,
+        "idf": 2.4588
+      },
+      "sudah": {
+        "w": -1.5734,
+        "idf": 4.2108
+      },
+      "lain": {
+        "w": -1.4822,
+        "idf": 4.2215
+      },
+      "menunggu": {
+        "w": -1.4771,
+        "idf": 4.0906
+      },
+      "itu karena": {
+        "w": -1.3671,
+        "idf": 5.0164
+      },
+      "nama": {
+        "w": -1.264,
+        "idf": 4.7287
+      },
+      "seluruh": {
+        "w": -1.1363,
+        "idf": 4.1291
+      },
+      "membiarkan": {
+        "w": -1.0909,
+        "idf": 4.9254
+      },
+      "masuk": {
+        "w": -1.0811,
+        "idf": 5.576
+      },
+      "semula": {
+        "w": -1.0663,
+        "idf": 6.8081
+      },
+      "paling": {
+        "w": -1.0486,
+        "idf": 5.6186
+      },
+      "tidak": {
+        "w": -1.0403,
+        "idf": 3.0305
+      },
+      "dianggap": {
+        "w": -1.0102,
+        "idf": 4.9699
+      },
+      "akhir": {
+        "w": -1.0054,
+        "idf": 5.5352
+      },
+      "daftar": {
+        "w": -0.959,
+        "idf": 4.4914
+      },
+      "meminta petugas": {
+        "w": -0.9385,
+        "idf": 5.7583
+      },
+      "cepat": {
+        "w": -0.9356,
+        "idf": 4.711
+      },
+      "tetap": {
+        "w": -0.9303,
+        "idf": 3.6915
+      },
+      "data yang": {
+        "w": -0.9174,
+        "idf": 6.115
+      },
+      "mengunduh": {
+        "w": -0.9165,
+        "idf": 5.7095
+      },
+      "masyarakat": {
+        "w": -0.9162,
+        "idf": 4.8829
+      },
+      "perkiraan": {
+        "w": -0.9096,
+        "idf": 6.5568
+      },
+      "setelah": {
+        "w": -0.9035,
+        "idf": 4.2542
+      },
+      "saya mencoba": {
+        "w": -0.8787,
+        "idf": 6.3562
+      },
+      "rumah": {
+        "w": -0.8781,
+        "idf": 6.2691
+      },
+      "masih": {
+        "w": -0.873,
+        "idf": 5.3201
+      },
+      "persepsi": {
+        "w": -0.836,
+        "idf": 7.1446
+      },
+      "biasanya": {
+        "w": -0.8224,
+        "idf": 6.8081
+      },
+      "yang paling": {
+        "w": -0.8193,
+        "idf": 5.8637
+      },
+      "kepada pegawai": {
+        "w": -0.8116,
+        "idf": 6.6746
+      },
+      "bahwa": {
+        "w": -0.8116,
+        "idf": 4.1097
+      },
+      "ikut": {
+        "w": -0.8013,
+        "idf": 5.2277
+      },
+      "menyalahkan": {
+        "w": -0.8005,
+        "idf": 6.8081
+      },
+      "evaluasi": {
+        "w": -0.7877,
+        "idf": 6.3562
+      },
+      "lain agar": {
+        "w": -0.7841,
+        "idf": 6.1891
+      },
+      "sesuai permintaan": {
+        "w": -0.7822,
+        "idf": 6.8081
+      },
+      "menghapusnya": {
+        "w": -0.7761,
+        "idf": 6.6746
+      },
+      "membiarkannya": {
+        "w": -0.7753,
+        "idf": 5.8096
+      },
+      "membiarkannya karena": {
+        "w": -0.7753,
+        "idf": 5.8096
+      },
+      "anda hanya": {
+        "w": -0.7742,
+        "idf": 7.1446
+      },
+      "bermasalah": {
+        "w": -0.7719,
+        "idf": 6.8081
+      },
+      "mengawasi": {
+        "w": -0.7701,
+        "idf": 6.9623
+      },
+      "memeriksa apakah": {
+        "w": -0.77,
+        "idf": 6.4515
+      },
+      "judul": {
+        "w": -0.7443,
+        "idf": 6.9623
+      },
+      "dan menyimpan": {
+        "w": -0.7443,
+        "idf": 6.5568
+      },
+      "maksimal": {
+        "w": -0.7286,
+        "idf": 6.6746
+      },
+      "sepenuhnya": {
+        "w": -0.7285,
+        "idf": 5.6186
+      },
+      "utama": {
+        "w": -0.7233,
+        "idf": 5.4218
+      },
+      "selesai": {
+        "w": -0.7225,
+        "idf": 4.5494
+      },
+      "berikutnya": {
+        "w": -0.7219,
+        "idf": 5.3868
+      },
+      "perusahaan": {
+        "w": -0.7207,
+        "idf": 5.9815
+      },
+      "lapangan": {
+        "w": -0.7147,
+        "idf": 6.8081
+      },
+      "beberapa": {
+        "w": -0.7072,
+        "idf": 4.8622
+      },
+      "depan": {
+        "w": -0.7055,
+        "idf": 5.2883
+      },
+      "adalah": {
+        "w": -0.7052,
+        "idf": 6.3562
+      },
+      "saya memeriksa": {
+        "w": -0.7041,
+        "idf": 5.9208
+      },
+      "saya mengganti": {
+        "w": -0.7023,
+        "idf": 6.5568
+      },
+      "diperbaiki": {
+        "w": -0.699,
+        "idf": 6.9623
+      },
+      "asalkan": {
+        "w": -0.6945,
+        "idf": 7.1446
+      },
+      "yang perlu": {
+        "w": -0.6929,
+        "idf": 6.5568
+      },
+      "umum": {
+        "w": -0.6858,
+        "idf": 6.115
+      },
+      "pegawai untuk": {
+        "w": -0.684,
+        "idf": 6.6746
+      },
+      "menyalin": {
+        "w": -0.6806,
+        "idf": 5.576
+      },
+      "itu sudah": {
+        "w": -0.677,
+        "idf": 6.115
+      },
+      "bisa": {
+        "w": -0.6743,
+        "idf": 3.8268
+      },
+      "sebagai": {
+        "w": -0.6742,
+        "idf": 4.3846
+      },
+      "yang baru": {
+        "w": -0.6739,
+        "idf": 6.8081
+      },
+      "isinya": {
+        "w": -0.6735,
+        "idf": 6.4515
+      },
+      "saya meminta": {
+        "w": -0.6655,
+        "idf": 4.5056
+      },
+      "mengganggu": {
+        "w": -0.6628,
+        "idf": 5.9815
+      },
+      "membatasi": {
+        "w": -0.6596,
+        "idf": 5.2883
+      },
+      "bukan": {
+        "w": -0.6557,
+        "idf": 5.576
+      },
+      "warga agar": {
+        "w": -0.653,
+        "idf": 7.1446
+      },
+      "mengurangi": {
+        "w": -0.6517,
+        "idf": 6.6746
+      },
+      "apa": {
+        "w": -0.6515,
+        "idf": 5.4582
+      },
+      "ketika": {
+        "w": -0.6487,
+        "idf": 6.2691
+      },
+      "akses data": {
+        "w": -0.6476,
+        "idf": 7.1446
+      },
+      "pegawai lain": {
+        "w": -0.6453,
+        "idf": 6.6746
+      },
+      "mengikuti saran": {
+        "w": -0.6448,
+        "idf": 7.1446
+      },
+      "menyampaikan": {
+        "w": -0.6442,
+        "idf": 5.576
+      },
+      "masalah": {
+        "w": -0.6439,
+        "idf": 6.115
+      },
+      "merasa": {
+        "w": -0.6418,
+        "idf": 5.576
+      },
+      "berbeda": {
+        "w": -0.6401,
+        "idf": 6.2691
+      },
+      "dibuka": {
+        "w": -0.6383,
+        "idf": 6.3562
+      },
+      "cara lama": {
+        "w": -0.6354,
+        "idf": 6.3562
+      },
+      "ke kantor": {
+        "w": -0.634,
+        "idf": 6.115
+      },
+      "mungkin": {
+        "w": -0.6322,
+        "idf": 5.8637
+      },
+      "mendaftar": {
+        "w": -0.631,
+        "idf": 6.2691
+      },
+      "yang jelas": {
+        "w": -0.6216,
+        "idf": 6.9623
+      },
+      "besok": {
+        "w": -0.6211,
+        "idf": 6.5568
+      },
+      "terlambat": {
+        "w": -0.6118,
+        "idf": 6.8081
+      },
+      "sampai": {
+        "w": -0.6002,
+        "idf": 4.2432
+      },
+      "saya membandingkan": {
+        "w": -0.6,
+        "idf": 6.046
+      },
+      "aplikasi lama": {
+        "w": -0.5991,
+        "idf": 7.1446
+      },
+      "dari halaman": {
+        "w": -0.5983,
+        "idf": 7.1446
+      },
+      "menghadapi": {
+        "w": -0.5975,
+        "idf": 7.1446
+      },
+      "informasi yang": {
+        "w": -0.5969,
+        "idf": 5.8096
+      },
+      "pesan dan": {
+        "w": -0.5948,
+        "idf": 6.3562
+      },
+      "menghapus semua": {
+        "w": -0.5942,
+        "idf": 7.1446
+      },
+      "seperti": {
+        "w": -0.5934,
+        "idf": 5.3529
+      },
+      "untuk memastikan": {
+        "w": -0.5897,
+        "idf": 6.3562
+      },
+      "cepat dan": {
+        "w": -0.5892,
+        "idf": 6.4515
+      },
+      "baru": {
+        "w": -0.5865,
+        "idf": 3.8865
+      },
+      "itu agar": {
+        "w": -0.5865,
+        "idf": 5.5352
+      },
+      "yang masih": {
+        "w": -0.5819,
+        "idf": 6.1891
+      },
+      "warga": {
+        "w": -0.5819,
+        "idf": 3.7773
+      },
+      "disampaikan": {
+        "w": -0.5815,
+        "idf": 6.9623
+      },
+      "semua rekan": {
+        "w": -0.5814,
+        "idf": 6.9623
+      },
+      "data tersebut": {
+        "w": -0.5742,
+        "idf": 6.5568
+      },
+      "untuk meminta": {
+        "w": -0.5734,
+        "idf": 6.4515
+      },
+      "privasi": {
+        "w": -0.5731,
+        "idf": 6.046
+      },
+      "ke aplikasi": {
+        "w": -0.573,
+        "idf": 6.5568
+      },
+      "peserta": {
+        "w": -0.5684,
+        "idf": 4.1897
+      },
+      "mereka": {
+        "w": -0.5673,
+        "idf": 4.4366
+      },
+      "supaya": {
+        "w": -0.5653,
+        "idf": 6.1891
+      },
+      "menjawab": {
+        "w": -0.5643,
+        "idf": 6.2691
+      },
+      "lebih": {
+        "w": -0.5642,
+        "idf": 3.6361
+      },
+      "saya membagikan": {
+        "w": -0.5642,
+        "idf": 6.4515
+      },
+      "koordinasi": {
+        "w": -0.5642,
+        "idf": 6.4515
+      },
+      "tanpa memeriksa": {
+        "w": -0.5611,
+        "idf": 7.1446
+      },
+      "untuk sementara": {
+        "w": -0.5605,
+        "idf": 6.9623
+      },
+      "petugas memeriksa": {
+        "w": -0.5577,
+        "idf": 7.1446
+      },
+      "keduanya": {
+        "w": -0.5576,
+        "idf": 6.6746
+      }
+    }
+  }
+}

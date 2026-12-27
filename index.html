@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Latihan SKD CPNS 2026 (TWK, TIU, TKP) berbasis lookup deterministik tanpa ML, memisahkan UI dari host data statis Cloudflare Pages / Netlify." />
+  <title>Latihan SKD CPNS 2026 — TWK · TIU · TKP</title>
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('skd2026_color_scheme');
+        if (pref === 'light' || pref === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = pref;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Raw color tokens for fallbacks */
+      --bg-l: #f4f6fb;
+      --bg-d: #0b1120;
+      --surface-l: #ffffff;
+      --surface-d: #111827;
+      --surface2-l: #f8fafc;
+      --surface2-d: #1a2436;
+      --text-l: #0f172a;
+      --text-d: #f1f5f9;
+      --muted-l: #475569;
+      --muted-d: #94a3b8;
+      --border-l: #dce3ee;
+      --border-d: #293548;
+      --accent-l: #1d4ed8;
+      --accent-d: #60a5fa;
+      --accent-ink-l: #ffffff;
+      --accent-ink-d: #081226;
+      --accent-soft-l: #eaf1ff;
+      --accent-soft-d: #162a4a;
+      --ok-l: #15803d;
+      --ok-d: #4ade80;
+      --ok-bg-l: #e7f8ee;
+      --ok-bg-d: #0c2b1b;
+      --bad-l: #b91c1c;
+      --bad-d: #f87171;
+      --bad-bg-l: #feecec;
+      --bad-bg-d: #3b1316;
+      --warn-l: #9a3412;
+      --warn-d: #fbbf24;
+      --warn-bg-l: #fff3e4;
+      --warn-bg-d: #34210b;
+
+      --bg: var(--bg-l);
+      --surface: var(--surface-l);
+      --surface-2: var(--surface2-l);
+      --text: var(--text-l);
+      --muted: var(--muted-l);
+      --border: var(--border-l);
+      --accent: var(--accent-l);
+      --accent-ink: var(--accent-ink-l);
+      --accent-soft: var(--accent-soft-l);
+      --ok: var(--ok-l);
+      --ok-bg: var(--ok-bg-l);
+      --bad: var(--bad-l);
+      --bad-bg: var(--bad-bg-l);
+      --warn: var(--warn-l);
+      --warn-bg: var(--warn-bg-l);
+      --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 6px 18px rgba(15, 23, 42, .04);
+      --shadow-lg: 0 18px 48px rgba(15, 23, 42, .18);
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 14px;
+      --radius-sm: 10px;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-d);
+        --surface: var(--surface-d);
+        --surface-2: var(--surface2-d);
+        --text: var(--text-d);
+        --muted: var(--muted-d);
+        --border: var(--border-d);
+        --accent: var(--accent-d);
+        --accent-ink: var(--accent-ink-d);
+        --accent-soft: var(--accent-soft-d);
+        --ok: var(--ok-d);
+        --ok-bg: var(--ok-bg-d);
+        --bad: var(--bad-d);
+        --bad-bg: var(--bad-bg-d);
+        --warn: var(--warn-d);
+        --warn-bg: var(--warn-bg-d);
+        --shadow: 0 1px 3px rgba(0, 0, 0, .35);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --surface: light-dark(var(--surface-l), var(--surface-d));
+        --surface-2: light-dark(var(--surface2-l), var(--surface2-d));
+        --text: light-dark(var(--text-l), var(--text-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --border: light-dark(var(--border-l), var(--border-d));
+        --accent: light-dark(var(--accent-l), var(--accent-d));
+        --accent-ink: light-dark(var(--accent-ink-l), var(--accent-ink-d));
+        --accent-soft: light-dark(var(--accent-soft-l), var(--accent-soft-d));
+        --ok: light-dark(var(--ok-l), var(--ok-d));
+        --ok-bg: light-dark(var(--ok-bg-l), var(--ok-bg-d));
+        --bad: light-dark(var(--bad-l), var(--bad-d));
+        --bad-bg: light-dark(var(--bad-bg-l), var(--bad-bg-d));
+        --warn: light-dark(var(--warn-l), var(--warn-d));
+        --warn-bg: light-dark(var(--warn-bg-l), var(--warn-bg-d));
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    /* Non-color icon branch for theme toggle */
+    .theme-icon-to-light { display: none; }
+    .theme-icon-to-dark { display: inline-flex; }
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-light { display: inline-flex; }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-dark { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-light { display: inline-flex; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-dark { display: none; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: 10px; left: 10px; z-index: 200;
+      background: var(--accent); color: var(--accent-ink);
+      padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 700;
+    }
+
+    :where(a:any-link, button, select, input, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header & Navigation */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto;
+      padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--accent); color: var(--accent-ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.015em;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn); }
+
+    .nav-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tab-group {
+      display: flex; gap: 4px; flex-wrap: wrap;
+      background: var(--surface-2); padding: 3px;
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+
+    button, select, input[type="text"], input[type="url"], input[type="search"], input[type="number"] {
+      font: inherit; color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      min-block-size: 38px;
+      padding: 6px 12px;
+      transition: border-color .14s ease, background-color .14s ease, transform .08s ease;
+    }
+    button { cursor: pointer; font-weight: 600; font-size: 0.875rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    button:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.primary {
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+    }
+    button.primary:hover:not(:disabled) { opacity: .92; background: var(--accent); color: var(--accent-ink); }
+    button.danger { color: var(--bad); }
+    button.danger:hover:not(:disabled) { background: var(--bad-bg); border-color: var(--bad); }
+    button.ghost { background: transparent; border-color: transparent; }
+    button.ghost:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border); }
+    .tab-btn {
+      border-color: transparent; background: transparent; min-block-size: 32px; padding: 5px 11px; border-radius: 7px;
+      color: var(--muted); font-size: 0.84rem;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface); color: var(--accent);
+      border-color: var(--border); box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+    }
+    .icon-btn { min-inline-size: 38px; padding: 6px; }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 16px auto 64px; padding: 0 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+
+    /* Setup Banner */
+    .setup-card {
+      border-style: dashed; border-width: 1.5px; border-color: var(--accent);
+      background: var(--surface);
+    }
+    .setup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .setup-row input { flex: 1; min-width: 240px; }
+
+    /* Global subtes summary strip */
+    .summary-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .sum-tile {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 13px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .sum-tile .lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .sum-tile .val { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600; }
+    .sum-tile .sub { font-size: 0.74rem; color: var(--muted); }
+
+    /* Controls */
+    .controls {
+      display: grid; grid-template-columns: minmax(140px, 1fr) minmax(240px, 2.2fr) minmax(170px, 1.2fr) minmax(160px, 1fr);
+      gap: 10px; align-items: end;
+    }
+    @media (max-width: 820px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      color: var(--muted); margin-bottom: 4px;
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+    .field select, .field input { width: 100%; }
+
+    .toggles {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      align-items: center; font-size: 0.84rem;
+    }
+    .toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--muted); font-weight: 500; }
+    .toggles input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+    .jump-form { display: inline-flex; align-items: center; gap: 5px; }
+    .jump-form input { width: 72px; min-block-size: 34px; padding: 4px 8px; font-family: var(--font-mono); font-size: 0.82rem; }
+    .jump-form button { min-block-size: 34px; padding: 4px 10px; font-size: 0.8rem; }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      font-size: 0.84rem; padding: 10px 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); margin-bottom: 14px;
+    }
+    .stat-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .stat b { font-family: var(--font-mono); font-size: 0.92rem; }
+    .progress-track {
+      width: 100%; height: 4px; border-radius: 999px;
+      background: var(--border); overflow: hidden; margin-top: 4px;
+    }
+    .progress-fill {
+      height: 100%; background: var(--accent); width: 0%;
+      transition: width .22s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      align-items: center; margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.no { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-family: var(--font-mono); }
+    .badge.dup { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .badge.tag { font-family: var(--font-mono); font-weight: 600; }
+
+    .q-text {
+      font-size: 1.05rem; line-height: 1.68; margin-bottom: 16px;
+      overflow-wrap: break-word;
+    }
+    .q-text.pre-line { white-space: pre-line; }
+
+    .img-figure {
+      margin: 12px 0 16px; padding: 10px;
+      background: #ffffff; color: #334155;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      text-align: center;
+    }
+    .img-figure img {
+      max-width: 100%; max-height: 540px; height: auto;
+      display: inline-block; cursor: zoom-in; border-radius: 4px;
+    }
+    .img-figure figcaption {
+      font-size: 0.78rem; color: #475569; margin-top: 8px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+    }
+    .img-err {
+      padding: 18px 12px; color: #991b1b; background: #fef2f2;
+      border-radius: 8px; font-size: 0.86rem;
+    }
+
+    /* Options */
+    .options { display: flex; flex-direction: column; gap: 9px; }
+    .opt {
+      display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+      padding: 12px 14px; border-radius: 11px;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      font-weight: 500; font-size: 0.96rem; min-block-size: 48px;
+      justify-content: flex-start;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .opt .lbl {
+      min-width: 30px; height: 30px; border-radius: 8px;
+      font-family: var(--font-mono); font-weight: 600; font-size: 0.82rem;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+      background: var(--surface); border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .opt .txt { flex: 1; white-space: pre-line; line-height: 1.5; }
+    .opt .score-pill {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .opt:disabled { opacity: 1; cursor: default; }
+    .opt.is-correct { background: var(--ok-bg); border-color: var(--ok); }
+    .opt.is-correct .lbl { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt.is-wrong { background: var(--bad-bg); border-color: var(--bad); }
+    .opt.is-wrong .lbl { background: var(--bad); color: #fff; border-color: var(--bad); }
+    .opt.is-tkp-5 { background: var(--ok-bg); border-color: var(--ok); }
+    .opt.is-tkp-5 .lbl { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt.is-tkp-4 { background: var(--accent-soft); border-color: var(--accent); }
+    .opt.is-tkp-low { background: var(--surface-2); opacity: .88; }
+
+    /* Pembahasan */
+    .pb-box {
+      margin-top: 16px; padding: 15px 17px; border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      font-size: 0.94rem;
+    }
+    .pb-box.ok { border-inline-start-color: var(--ok); }
+    .pb-box.bad { border-inline-start-color: var(--bad); }
+    .pb-head { margin-bottom: 10px; font-size: 0.98rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .pb-highlight {
+      background: var(--accent-soft); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; margin: 8px 0; white-space: pre-line;
+    }
+    .pb-k {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      color: var(--accent); letter-spacing: .04em; margin-bottom: 3px;
+    }
+    .pb-body { white-space: pre-line; line-height: 1.65; }
+    .pb-meta { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.87rem; }
+    .pb-meta-row { margin: 4px 0; white-space: pre-line; }
+
+    .tkp-inline {
+      margin-top: 12px; padding: 9px 12px;
+      border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    }
+    .tkp-inline summary { cursor: pointer; font-weight: 700; font-size: 0.85rem; color: var(--accent); }
+
+    .nav-row {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .hint-keys { font-size: 0.75rem; color: var(--muted); }
+
+    /* Radar TKP Cards */
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    @media (max-width: 420px) { .grid-cards { grid-template-columns: 1fr; } }
+    .mini-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px; font-size: 0.88rem;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .mini-card h3 { margin: 0; font-size: 0.96rem; color: var(--accent); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .radar-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); font-size: 0.73rem;
+    }
+    .term-group-title {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .04em; margin-bottom: 5px;
+    }
+    .term-group-title.pos { color: var(--ok); }
+    .term-group-title.neg { color: var(--bad); }
+    .term-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tchip {
+      font-size: 0.77rem; padding: 3px 8px; border-radius: 7px;
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .tchip.pos { background: var(--ok-bg); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
+    .tchip.neg { background: var(--bad-bg); border-color: color-mix(in srgb, var(--bad) 30%, transparent); }
+    .tchip b { font-weight: 700; }
+    .tchip span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+
+    /* Docs Markdown */
+    .md-view { font-size: 0.95rem; line-height: 1.7; overflow-wrap: break-word; }
+    .md-view h1, .md-view h2, .md-view h3 { margin-top: 1.3em; margin-bottom: .45em; line-height: 1.3; }
+    .md-view table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.86rem; display: block; overflow-x: auto; }
+    .md-view th, .md-view td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+    .md-view th { background: var(--surface-2); font-weight: 700; }
+    .md-view code { font-family: var(--font-mono); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: .86em; }
+    .md-view pre { background: var(--surface-2); padding: 12px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+    .md-view blockquote { margin: 10px 0; padding: 8px 14px; border-inline-start: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; }
+    .search-input { width: 100%; max-width: 340px; }
+
+    /* Dialogs (Native Modal) */
+    dialog {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); color: var(--text);
+      padding: 0; box-shadow: var(--shadow-lg);
+      max-width: min(560px, 94vw); width: 100%;
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: rgba(2, 6, 23, .62);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dlg-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .dlg-head h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .dlg-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .dlg-foot {
+      padding: 12px 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;
+      background: var(--surface-2); border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .dlg-section { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .dlg-section:last-child { padding-bottom: 0; border-bottom: none; }
+    .dlg-section p.hint { margin: 4px 0 8px; font-size: 0.82rem; color: var(--muted); }
+    .theme-radios { display: flex; gap: 8px; flex-wrap: wrap; }
+    .theme-radios label {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      cursor: pointer; font-size: 0.86rem; font-weight: 600;
+    }
+    .conn-status {
+      margin-top: 8px; font-size: 0.82rem; padding: 8px 10px;
+      border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .conn-status.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+    .conn-status.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+
+    /* Lightbox Dialog */
+    dialog.lightbox-dlg {
+      max-width: none; width: 100vw; height: 100dvh; max-height: 100dvh;
+      margin: 0; border-radius: 0; border: none;
+      background: #020617; color: #f8fafc;
+    }
+    dialog.lightbox-dlg[open] { display: flex; flex-direction: column; }
+    .lb-bar {
+      padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: space-between; align-items: center;
+      background: #0f172a; border-bottom: 1px solid #334155; color: #f8fafc;
+    }
+    .lb-bar h1 { margin: 0; font-size: 0.94rem; font-weight: 700; }
+    .lb-bar button {
+      background: #1e293b; color: #f8fafc; border-color: #475569; min-block-size: 34px; padding: 4px 10px;
+    }
+    .lb-bar button:hover { border-color: #60a5fa; background: #1e3a5f; }
+    .lb-stage {
+      flex: 1; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      cursor: grab; user-select: none; touch-action: none;
+    }
+    .lb-stage.dragging { cursor: grabbing; }
+    .lb-stage img {
+      max-width: 92vw; max-height: calc(100dvh - 88px);
+      background: #ffffff; border-radius: 6px;
+      transform-origin: center center;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .lb-hint {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      font-size: 0.75rem; color: #cbd5e1;
+      background: rgba(15, 23, 42, .8); padding: 4px 12px; border-radius: 999px;
+      pointer-events: none; white-space: nowrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 120; background: var(--text); color: var(--surface);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: var(--shadow-lg); pointer-events: none;
+      opacity: 0; transition: opacity .18s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* KaTeX overflow safety */
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="m9 10 2 2 4-4"/>
+          </svg>
+        </span>
+        <h1 class="brand-title">
+          SKD CPNS 2026
+          <span class="pill" id="manifestPill">Belum terhubung</span>
+        </h1>
+      </div>
+
+      <nav class="nav-bar" aria-label="Navigasi utama">
+        <div class="tab-group" role="tablist" aria-label="Bagian aplikasi">
+          <button type="button" class="tab-btn" role="tab" id="tabBtnQuiz" aria-selected="true" aria-controls="tab-quiz" data-tab="quiz">Latihan</button>
+          <button type="button" class="tab-btn" role="tab" id="tabBtnRadar" aria-selected="false" aria-controls="tab-radar" data-tab="radar">Radar TKP v3</button>
+          <button type="button" class="tab-btn" role="tab" id="tabBtnDocs" aria-selected="false" aria-controls="tab-docs" data-tab="docs">Cara Pintas</button>
+        </div>
+
+        <button type="button" id="openSettingsBtn" title="Sumber data, tema, backup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+            <path d="M3 12a9 3 0 0 0 18 0"/>
+          </svg>
+          <span>Sumber Data</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Ganti tema tampilan">
+          <span class="theme-icon-to-dark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span class="theme-icon-to-light" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <!-- Banner Setup URL Data (tampil saat manifest belum terhubung / gagal dimuat) -->
+    <section class="card setup-card hidden" id="setupBanner" aria-labelledby="setupHeading">
+      <h2 id="setupHeading" style="margin:0 0 4px;font-size:1.02rem;">Hubungkan URL Data Statis (Cloudflare Pages / Netlify)</h2>
+      <p style="margin:0;font-size:0.87rem;color:var(--muted);">
+        UI ini terpisah dari dataset soal. Masukkan base URL publik repo <code>web_deploy_v1</code> (mis. <code>https://skd-cpns-2026-data.pages.dev</code>). Pemeriksaan jawaban berjalan 100% lokal (exact rule-based lookup, tanpa ML).
+      </p>
+      <form class="setup-row" id="setupForm">
+        <label for="setupUrlInput" class="visually-hidden">Base URL Data CDN</label>
+        <input id="setupUrlInput" type="url" inputmode="url" placeholder="https://nama-proyek.pages.dev" required />
+        <button type="submit" class="primary">Simpan &amp; Muat Data</button>
+      </form>
+      <p id="setupErrMsg" style="margin:8px 0 0;font-size:0.82rem;color:var(--bad);" class="hidden"></p>
+    </section>
+
+    <!-- TAB LATIHAN -->
+    <section id="tab-quiz" role="tabpanel" aria-labelledby="tabBtnQuiz">
+      <!-- Ringkasan Progres Global -->
+      <div class="summary-strip" id="globalSummary" aria-label="Ringkasan progres keseluruhan">
+        <div class="sum-tile">
+          <span class="lbl">TWK</span>
+          <span class="val" id="sumTwk">0%</span>
+          <span class="sub" id="sumTwkSub">0 terjawab</span>
+        </div>
+        <div class="sum-tile">
+          <span class="lbl">TIU</span>
+          <span class="val" id="sumTiu">0%</span>
+          <span class="sub" id="sumTiuSub">0 terjawab</span>
+        </div>
+        <div class="sum-tile">
+          <span class="lbl">TKP (Avg)</span>
+          <span class="val" id="sumTkp">-</span>
+          <span class="sub" id="sumTkpSub">0 terjawab</span>
+        </div>
+        <div class="sum-tile">
+          <span class="lbl">Perlu Review</span>
+          <span class="val" id="sumWrong">0</span>
+          <span class="sub" id="sumBmSub">0 bookmark</span>
+        </div>
+      </div>
+
+      <!-- Filter & Kontrol -->
+      <div class="card">
+        <div class="controls">
+          <div class="field">
+            <label for="stSelect">Subtes</label>
+            <select id="stSelect">
+              <option value="ALL">Semua Subtes</option>
+              <option value="TWK">TWK</option>
+              <option value="TIU">TIU</option>
+              <option value="TKP">TKP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="modSelect">Modul (Shard JSON)</label>
+            <select id="modSelect"></select>
+          </div>
+          <div class="field">
+            <label for="modeSelect">Filter Antrean</label>
+            <select id="modeSelect">
+              <option value="all">Semua Soal</option>
+              <option value="unanswered">Belum Dijawab</option>
+              <option value="wrong">Ulang Salah / Skor &lt; 5</option>
+              <option value="bookmarked">Bookmark</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="modSearchInput">Cari Kata / Tag</label>
+            <input id="modSearchInput" type="search" placeholder="Mis. silogisme, UUD..." />
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" id="chkHideDup" checked /> Sembunyikan duplikat</label>
+          <label><input type="checkbox" id="chkShuffleQ" /> Acak urutan soal</label>
+          <label><input type="checkbox" id="chkShuffleO" checked /> Acak opsi pintar (non-Figural)</label>
+          <span style="flex:1"></span>
+          <form class="jump-form" id="jumpForm">
+            <label for="jumpInput" style="color:var(--muted);font-size:0.8rem;">Ke #</label>
+            <input id="jumpInput" type="number" min="1" placeholder="1" />
+            <button type="submit">Lompat</button>
+          </form>
+          <button type="button" id="resetModBtn">Reset Modul</button>
+        </div>
+      </div>
+
+      <!-- Bar Statistik Modul -->
+      <div class="stats-bar">
+        <div class="stat-group">
+          <span class="stat">Posisi: <b id="stPos">0 / 0</b></span>
+          <span class="stat">Dijawab: <b id="stAns">0 / 0</b></span>
+          <span class="stat">Akurasi / Avg TKP: <b id="stAcc">-</b></span>
+          <span class="stat">Waktu: <b id="stTimer">0 dtk</b></span>
+        </div>
+        <div class="stat-group">
+          <span class="stat" id="stSrcInfo" style="color:var(--muted);font-family:var(--font-mono);font-size:0.78rem;"></span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="modProgressBar"></div></div>
+      </div>
+
+      <!-- Kartu Soal -->
+      <article class="card" id="quizCard" aria-label="Soal latihan aktif">
+        <div class="empty">Menunggu koneksi ke URL data statis...</div>
+      </article>
+    </section>
+
+    <!-- TAB RADAR TKP v3 -->
+    <section id="tab-radar" role="tabpanel" aria-labelledby="tabBtnRadar" class="hidden">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div class="row-actions">
+            <h2 style="margin:0 6px 0 0;font-size:1.1rem;">Radar TKP v3</h2>
+            <button type="button" class="primary" data-radar="cheatsheet">Cheatsheet Stabil</button>
+            <button type="button" data-radar="web">Bobot Kata Lengkap</button>
+          </div>
+          <label for="radarSearch" class="visually-hidden">Cari aspek atau kata kunci TKP</label>
+          <input id="radarSearch" class="search-input" type="search" placeholder="Cari sub-modul / kata kunci TKP..." />
+        </div>
+        <p style="margin:0 0 14px;font-size:0.83rem;color:var(--muted);">
+          Kamus statistik pra-hitung dari dataset (bukan model ML saat runtime). Penilaian soal TKP tetap menggunakan lookup eksak bobot <code>o[].s</code> (1–5).
+        </p>
+        <div id="radarContent" class="empty">Pilih tab ini untuk memuat Radar TKP v3.</div>
+      </div>
+    </section>
+
+    <!-- TAB CARA PINTAS & PETA -->
+    <section id="tab-docs" role="tabpanel" aria-labelledby="tabBtnDocs" class="hidden">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div class="row-actions">
+            <button type="button" class="primary" data-doc="KITAB_CARA_PINTAS_SKD2026.md">Kitab Cara Pintas</button>
+            <button type="button" data-doc="peta_belajar_skd2026.md">Peta Belajar</button>
+          </div>
+          <label for="docSearch" class="visually-hidden">Saring isi dokumen</label>
+          <input id="docSearch" class="search-input" type="search" placeholder="Saring paragraf / rumus..." />
+        </div>
+        <div id="docContent" class="md-view empty">Pilih tab ini untuk memuat dokumen panduan.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NATIVE MODAL: PENGATURAN & SUMBER DATA -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsDlgTitle">
+    <div class="dlg-head">
+      <h1 id="settingsDlgTitle">Pengaturan &amp; Sumber Data</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn ghost" aria-label="Tutup pengaturan">✕</button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <div class="dlg-section">
+        <label for="cfgBaseUrl" style="font-weight:700;font-size:0.86rem;">Base URL Data Statis (Cloudflare Pages / Netlify)</label>
+        <p class="hint">Kosongkan hanya jika <code>index.html</code> berada di domain yang sama dengan folder <code>data/</code>. Pastikan <code>_headers</code> mengirim <code>Access-Control-Allow-Origin: *</code>.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="cfgBaseUrl" type="url" inputmode="url" placeholder="https://nama-proyek.pages.dev" style="flex:1;min-width:220px;" />
+          <button type="button" id="testConnBtn">Tes Koneksi</button>
+        </div>
+        <div id="connStatus" class="conn-status hidden"></div>
+      </div>
+
+      <div class="dlg-section">
+        <div style="font-weight:700;font-size:0.86rem;margin-bottom:6px;">Tema Tampilan</div>
+        <div class="theme-radios" role="radiogroup" aria-label="Pilih tema warna">
+          <label><input type="radio" name="themeMode" value="system" /> <span id="themeSystemLabel">Sistem</span></label>
+          <label><input type="radio" name="themeMode" value="light" /> Terang</label>
+          <label><input type="radio" name="themeMode" value="dark" /> Gelap</label>
+        </div>
+      </div>
+
+      <div class="dlg-section">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.86rem;">
+          <input type="checkbox" id="chkDollarMath" style="margin-top:3px;" />
+          <span><b>Aktifkan delimiter <code>$...$</code></b><br /><span style="color:var(--muted);font-size:0.8rem;">Standar dataset memakai <code>\(...\)</code>. Aktifkan ini hanya bila menemukan soal lama ber-delimiter dolar tunggal.</span></span>
+        </label>
+      </div>
+
+      <div class="dlg-section">
+        <div style="font-weight:700;font-size:0.86rem;">Backup Progres (localStorage)</div>
+        <p class="hint">Semua jawaban, skor TKP, bookmark, dan riwayat salah disimpan lokal di browser Anda.</p>
+        <div class="row-actions">
+          <button type="button" id="exportBtn">Ekspor JSON</button>
+          <button type="button" id="importTriggerBtn">Impor JSON</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
+          <button type="button" id="resetAllBtn" class="danger">Reset Semua Data</button>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <form method="dialog" style="display:flex;gap:8px;">
+        <button type="submit" value="cancel">Batal</button>
+        <button type="button" id="saveSettingsBtn" class="primary" autofocus>Simpan &amp; Terapkan</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: LIGHTBOX ZOOM & PAN WEBP -->
+  <dialog id="lightboxDialog" class="lightbox-dlg" closedby="any" aria-labelledby="lbTitle">
+    <div class="lb-bar">
+      <h1 id="lbTitle">Pratinjau Gambar Soal</h1>
+      <div class="row-actions">
+        <button type="button" id="lbOut" aria-label="Perkecil gambar">− Zoom</button>
+        <button type="button" id="lbFit">Fit</button>
+        <button type="button" id="lbPct" aria-label="Reset zoom ke 100%">100%</button>
+        <button type="button" id="lbIn" aria-label="Perbesar gambar">+ Zoom</button>
+        <form method="dialog">
+          <button type="submit" autofocus>Tutup (Esc)</button>
+        </form>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="Pratinjau gambar soal figural" draggable="false" />
+      <div class="lb-hint">Scroll untuk zoom · Seret untuk geser · Double-click toggle 2×</div>
+    </div>
+  </dialog>
+
+  <!-- Live Regions & Toast -->
+  <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script>
+    "use strict";
+
+    /* =========================================================================
+     * KONFIGURASI DEFAULT (opsional: isi URL Cloudflare Pages / Netlify Anda
+     * di sini bila ingin langsung terkoneksi saat ditempel ke Google AI Studio)
+     * Contoh: const DEFAULT_DATA_BASE_URL = "https://skd-cpns-2026-data.pages.dev";
+     * ========================================================================= */
+    const DEFAULT_DATA_BASE_URL = "";
+
+    const STORE_KEY = "skd2026_deploy_v1_state";
+    const BASE_URL_KEY = "skd2026_data_base_url";
+    const THEME_KEY = "skd2026_color_scheme";
+    const DOLLAR_MATH_KEY = "skd2026_allow_dollar_math";
+
+    const DEFAULT_STATE = { answered: {}, bookmarks: {}, theme: "system" };
+    let state = loadState();
+    let dataBaseUrl = resolveInitialBaseUrl();
+    let allowDollarMath = loadBool(DOLLAR_MATH_KEY, false);
+
+    let manifest = null;
+    const shardCache = new Map();
+    const radarCache = { cheatsheet: null, web: null };
+    let activeRadarMode = "cheatsheet";
+    let activeMod = null;
+    let queue = [];
+    let currentIdx = 0;
+    let currentRenderedOpts = [];
+    let currentWasShuffled = false;
+    let currentDocName = "KITAB_CARA_PINTAS_SKD2026.md";
+    const docCache = new Map();
+
+    let timerId = null;
+    let qStartMs = Date.now();
+    let mathRetryCount = 0;
+    let mathRetryTimer = null;
+    let toastTimer = null;
+
+    // Lightbox pan/zoom state
+    let lbScale = 1;
+    let lbTx = 0;
+    let lbTy = 0;
+    let lbDragging = false;
+    let lbStartX = 0;
+    let lbStartY = 0;
+
+    // Safari fallback for <dialog closedby="any">
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      }
+    }
+
+    function normalizeBaseUrl(raw) {
+      const trimmed = String(raw || "").trim().replace(/\/+$/, "");
+      if (!trimmed) return "";
+      if (!/^https?:\/\//i.test(trimmed)) return "https://" + trimmed;
+      return trimmed;
+    }
+
+    function resolveInitialBaseUrl() {
+      try {
+        const qs = new URLSearchParams(location.search).get("dataBase");
+        if (qs !== null && qs.trim()) {
+          const norm = normalizeBaseUrl(qs);
+          localStorage.setItem(BASE_URL_KEY, norm);
+          return norm;
+        }
+        const saved = localStorage.getItem(BASE_URL_KEY);
+        if (saved !== null && saved.trim()) return normalizeBaseUrl(saved);
+      } catch {}
+      return normalizeBaseUrl(DEFAULT_DATA_BASE_URL);
+    }
+
+    function resolveUrl(relPath) {
+      const p = String(relPath || "").trim();
+      if (!p) return "";
+      if (/^https?:\/\//i.test(p) || p.startsWith("data:") || p.startsWith("blob:")) return p;
+      const clean = p.replace(/^(\.\/|\/)+/, "");
+      const safePath = clean.split("/").map((seg) => encodeURIComponent(decodeURIComponentSafe(seg))).join("/");
+      return dataBaseUrl ? `${dataBaseUrl}/${safePath}` : safePath;
+    }
+
+    function decodeURIComponentSafe(s) {
+      try { return decodeURIComponent(s); } catch { return s; }
+    }
+
+    function loadBool(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v === null ? fallback : v === "1";
+      } catch { return fallback; }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return { answered: {}, bookmarks: {} };
+        const p = JSON.parse(raw);
+        return {
+          answered: p && typeof p.answered === "object" && !Array.isArray(p.answered) ? p.answered : {},
+          bookmarks: p && typeof p.bookmarks === "object" && !Array.isArray(p.bookmarks) ? p.bookmarks : {},
+        };
+      } catch {
+        return { answered: {}, bookmarks: {} };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          answered: state.answered,
+          bookmarks: state.bookmarks,
+        }));
+      } catch (e) {
+        showToast("Penyimpanan browser penuh — ekspor backup JSON segera.");
+      }
+    }
+
+    function announce(msg) {
+      const el = document.getElementById("liveAnnouncer");
+      el.textContent = "";
+      setTimeout(() => { el.textContent = msg; }, 30);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    const esc = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    const prettyKey = (k) => String(k || "")
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+
+    /* Theme Management (System / Light / Dark) */
+    const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+    function getStoredTheme() {
+      try {
+        const v = localStorage.getItem(THEME_KEY);
+        return (v === "light" || v === "dark") ? v : "system";
+      } catch { return "system"; }
+    }
+    function applyMetaScheme(mode) {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      meta.content = mode === "system" ? "light dark" : mode;
+      const sysLbl = document.getElementById("themeSystemLabel");
+      if (sysLbl) sysLbl.textContent = `Sistem (${darkMq.matches ? "Gelap" : "Terang"})`;
+    }
+    function setThemePreference(mode) {
+      try {
+        if (mode === "system") localStorage.removeItem(THEME_KEY);
+        else localStorage.setItem(THEME_KEY, mode);
+      } catch {}
+      applyMetaScheme(mode);
+    }
+    function toggleQuickTheme() {
+      const sysDark = darkMq.matches;
+      const stored = getStoredTheme();
+      const renderedDark = stored === "dark" || (stored === "system" && sysDark);
+      const target = renderedDark ? "light" : "dark";
+      const targetMatchesSys = (target === "dark") === sysDark;
+      setThemePreference(targetMatchesSys ? "system" : target);
+    }
+    darkMq.addEventListener("change", () => applyMetaScheme(getStoredTheme()));
+    window.addEventListener("storage", (e) => {
+      if (e.key === THEME_KEY) applyMetaScheme(getStoredTheme());
+    });
+    applyMetaScheme(getStoredTheme());
+
+    /* KaTeX Math Rendering */
+    function renderMath(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement !== "function") {
+        if (mathRetryCount < 16 && !mathRetryTimer) {
+          mathRetryCount++;
+          mathRetryTimer = setTimeout(() => {
+            mathRetryTimer = null;
+            renderMath(document.getElementById("quizCard"));
+            if (!document.getElementById("tab-docs").classList.contains("hidden")) {
+              renderMath(document.getElementById("docContent"));
+            }
+          }, 250);
+        }
+        return;
+      }
+      const delimiters = [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false },
+      ];
+      if (allowDollarMath) delimiters.push({ left: "$", right: "$", display: false });
+      try {
+        window.renderMathInElement(el, {
+          delimiters,
+          throwOnError: false,
+          strict: "ignore",
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+        });
+      } catch {}
+    }
+    window.addEventListener("load", () => {
+      mathRetryCount = 0;
+      renderMath(document.getElementById("quizCard"));
+    });
+
+    /* Safe Recursive Value Renderer */
+    function renderValueHtml(val, depth = 0) {
+      if (val === null || val === undefined || val === "") return "";
+      if (typeof val === "string" || typeof val === "number" || typeof val === "boolean") {
+        return esc(String(val).trim());
+      }
+      if (Array.isArray(val)) {
+        const clean = val.filter((x) => x !== null && x !== undefined && x !== "");
+        if (!clean.length) return "";
+        const allShortStr = clean.every((x) => (typeof x === "string" || typeof x === "number") && String(x).length <= 36);
+        if (allShortStr && depth >= 1) {
+          return `<div class="term-chips">${clean.map((x) => `<span class="tchip">${esc(x)}</span>`).join("")}</div>`;
+        }
+        return `<ul style="margin:4px 0 0 18px;padding:0;">${clean.map((x) => `<li>${renderValueHtml(x, depth + 1)}</li>`).join("")}</ul>`;
+      }
+      if (typeof val === "object") {
+        const entries = Object.entries(val).filter(([, v]) => v !== null && v !== undefined && v !== "");
+        if (!entries.length) return "";
+        return `<div style="${depth > 0 ? "margin:4px 0 4px 10px;padding-left:8px;border-left:2px solid var(--border);" : ""}">${entries.map(([k, v]) => {
+          const inner = renderValueHtml(v, depth + 1);
+          if (!inner) return "";
+          return `<div style="margin:6px 0;"><div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--muted);">${esc(prettyKey(k))}</div><div>${inner}</div></div>`;
+        }).join("")}</div>`;
+      }
+      return "";
+    }
+
+    /* Question Normalization (Exact Rule-Based Lookup, ZERO ML) */
+    function normalizeOptions(q) {
+      const o = q.o || q.opsi || [];
+      if (Array.isArray(o)) {
+        return o.map((it, i) => {
+          if (it && typeof it === "object") {
+            return {
+              l: String(it.l || it.label || String.fromCharCode(65 + i)).toUpperCase().slice(0, 1),
+              t: String(it.t ?? it.teks ?? it.text ?? ""),
+              raw: it,
+            };
+          }
+          return { l: String.fromCharCode(65 + i), t: String(it ?? ""), raw: {} };
+        });
+      }
+      if (o && typeof o === "object") {
+        return Object.keys(o).sort().map((k) => ({
+          l: k.toUpperCase().slice(0, 1),
+          t: String(o[k] ?? ""),
+          raw: {},
+        }));
+      }
+      return [];
+    }
+
+    function getOptionScore(q, opt) {
+      const cand = [opt.raw.s, opt.raw.sc, opt.raw.skor, opt.raw.score, opt.raw.bobot, opt.raw.nilai, opt.raw.p];
+      for (const v of cand) {
+        if (typeof v === "number" && Number.isFinite(v)) return v;
+        if (typeof v === "string" && /^[0-5]$/.test(v.trim())) return Number(v.trim());
+      }
+      for (const mp of [q.skor, q.scores, q.bobot, q.nilai, q.sk]) {
+        if (mp && typeof mp === "object" && mp[opt.l] !== undefined && Number.isFinite(Number(mp[opt.l]))) {
+          return Number(mp[opt.l]);
+        }
+      }
+      return null;
+    }
+
+    function isTkpWeighted(q, opts) {
+      return (q.st || "").toUpperCase() === "TKP" && opts.some((o) => getOptionScore(q, o) !== null);
+    }
+
+    function getKey(q) {
+      const k = q.k ?? q.kunci ?? q.kunci_jawaban ?? q.jawaban ?? "";
+      return String(k).trim().toUpperCase().slice(0, 1);
+    }
+
+    function parsePbStruct(q) {
+      const HIGHLIGHT_KEYS = new Set([
+        "trik", "cara_pintas", "shortcut", "rumus", "pola",
+        "ringkas", "inti", "tips", "strategi", "konsep", "radar", "rad",
+        "aturan", "aturan_emas", "kata_kunci", "ciri_khas", "jebakan",
+      ]);
+      const BODY_KEYS = ["asli", "lengkap", "pembahasan", "penjelasan", "exp"];
+      const highlights = [];
+      let mainText = "";
+      const extras = [];
+
+      const pb = q.pb ?? q.pembahasan ?? q.exp ?? q.penjelasan;
+      if (typeof pb === "string") {
+        mainText = pb.trim();
+      } else if (pb && typeof pb === "object" && !Array.isArray(pb)) {
+        const used = new Set();
+        for (const bk of BODY_KEYS) {
+          if (pb[bk] && typeof pb[bk] === "string" && pb[bk].trim()) {
+            mainText = pb[bk].trim();
+            used.add(bk);
+            break;
+          }
+        }
+        for (const [k, v] of Object.entries(pb)) {
+          if (used.has(k) || v === null || v === undefined || v === "") continue;
+          if (Array.isArray(v) && !v.length) continue;
+          if (HIGHLIGHT_KEYS.has(k.toLowerCase())) highlights.push([k, v]);
+          else extras.push([k, v]);
+        }
+      }
+
+      for (const tk of ["trik", "cara_pintas", "shortcut", "radar", "rad"]) {
+        if (q[tk] && !highlights.some(([hk]) => hk === tk)) highlights.push([tk, q[tk]]);
+      }
+      return { highlights, mainText, extras };
+    }
+
+    function renderCheatsheetSubHtml(entry) {
+      if (!entry || typeof entry !== "object") return "";
+      const renderList = (arr, cls, title) => {
+        if (!Array.isArray(arr) || !arr.length) return "";
+        return `<div>
+          <div class="term-group-title ${cls}">${esc(title)}</div>
+          <div class="term-chips">
+            ${arr.map((it) => {
+              const w = typeof it.weight === "number" ? (it.weight > 0 ? `+${it.weight.toFixed(2)}` : it.weight.toFixed(2)) : "";
+              const df = it.df !== undefined ? `df:${it.df}` : "";
+              return `<span class="tchip ${cls}"><b>${esc(it.term)}</b><span>${esc([w, df].filter(Boolean).join(" · "))}</span></span>`;
+            }).join("")}
+          </div>
+        </div>`;
+      };
+      return renderList(entry.pos_stabil_5_fold, "pos", "Sinyal Positif (Skor 5 stabil)") +
+             renderList(entry.neg_stabil_5_fold, "neg", "Sinyal Negatif (Hindari)");
+    }
+
+    function buildPbHtml(q, ans, tkpMode, key) {
+      const pbCls = tkpMode ? (ans.score === 5 ? "ok" : (ans.score !== null && ans.score <= 2 ? "bad" : "")) : (ans.correct ? "ok" : "bad");
+      const head = tkpMode
+        ? `<span>Skor Anda: <b>${ans.score ?? "-"} / 5</b></span>`
+        : (ans.correct
+            ? `<span><b>Benar!</b> Kunci: <b>${esc(key)}</b></span>`
+            : `<span><b>Kurang tepat.</b> Jawaban Anda: <b>${esc(ans.choice)}</b> · Kunci: <b>${esc(key)}</b></span>`);
+
+      const { highlights, mainText, extras } = parsePbStruct(q);
+      const hlHtml = highlights.map(([k, v]) => `
+        <div class="pb-highlight">
+          <div class="pb-k">${esc(prettyKey(k))}</div>
+          <div>${renderValueHtml(v, 0)}</div>
+        </div>`).join("");
+
+      const bodyHtml = mainText
+        ? `<div class="pb-body">${esc(mainText)}</div>`
+        : (!hlHtml && !extras.length ? `<div class="pb-body" style="color:var(--muted);">(Tidak ada teks pembahasan tambahan.)</div>` : "");
+
+      const extraHtml = extras.length
+        ? `<div class="pb-meta">${extras.map(([k, v]) => `<div class="pb-meta-row"><b>${esc(prettyKey(k))}:</b> ${renderValueHtml(v, 0)}</div>`).join("")}</div>`
+        : "";
+
+      let pbImgHtml = "";
+      if (q.pb_img && q.pb_img.length) {
+        pbImgHtml = `<details style="margin-top:10px;"><summary style="cursor:pointer;font-size:.85rem;color:var(--accent);font-weight:600;">Buka gambar halaman pembahasan</summary>` +
+          q.pb_img.map((wp, idx) => {
+            const url = resolveUrl(wp);
+            return `<figure class="img-figure"><img src="${esc(url)}" alt="Halaman pembahasan soal ${esc(q.no || q.id)}" loading="lazy" data-lb-src="${esc(url)}" data-lb-title="Pembahasan ${esc(q.no || q.id)} (${idx + 1})" /></figure>`;
+          }).join("") +
+          `</details>`;
+      }
+
+      let tkpInline = "";
+      const smKey = (q.sm || "").toUpperCase();
+      if (tkpMode && smKey && radarCache.cheatsheet && radarCache.cheatsheet[smKey]) {
+        tkpInline = `<details class="tkp-inline"><summary>Kata kunci Radar TKP: ${esc(smKey)}</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">${renderCheatsheetSubHtml(radarCache.cheatsheet[smKey])}</div></details>`;
+      }
+
+      const ctHtml = q.ct ? `<span class="badge tag">${esc(q.ct)}</span>` : "";
+
+      return `<div class="pb-box ${pbCls}" id="pbBox">
+        <div class="pb-head">${head}${ctHtml}</div>
+        ${hlHtml}${bodyHtml}${extraHtml}${tkpInline}${pbImgHtml}
+      </div>`;
+    }
+
+    /* Smart Shuffle Guard (non-Figural & non-positional options) */
+    const NO_SHUFFLE_RE = /\b(semua\s+(?:jawaban\s+)?(?:benar|salah)|keduanya\s+benar|tidak\s+ada\s+(?:jawaban|yang\s+benar)|[a-e]\s*(?:dan|&|serta|,)\s*[a-e]\s+(?:benar|salah)|opsi\s+[a-e]|pilihan\s+[a-e]|pernyataan\s+di\s+atas)\b/i;
+    function canShuffleOpts(q, opts, mod) {
+      if (!document.getElementById("chkShuffleO").checked) return false;
+      if (mod && mod.has_image) return false;
+      if ((q.st || "").toUpperCase() === "FIGURAL" || /figural/i.test(q.sm || "")) return false;
+      if (q.img && q.img.length && opts.every((o) => /^(?:opsi\s+)?[a-e]\.?$/i.test(o.t.trim()))) return false;
+      if (q.needs_img && opts.every((o) => /^(?:opsi\s+)?[a-e]\.?$/i.test(o.t.trim()))) return false;
+      if (opts.some((o) => NO_SHUFFLE_RE.test(o.t))) return false;
+      return true;
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Timer */
+    function startTimer() {
+      stopTimer();
+      qStartMs = Date.now();
+      const el = document.getElementById("stTimer");
+      el.textContent = "0 dtk";
+      timerId = setInterval(() => {
+        const sec = Math.floor((Date.now() - qStartMs) / 1000);
+        el.textContent = sec >= 60 ? `${Math.floor(sec / 60)}m ${sec % 60}d` : `${sec} dtk`;
+      }, 1000);
+    }
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+    /* Fetching Helpers */
+    async function fetchJson(relPath) {
+      const url = resolveUrl(relPath);
+      const res = await fetch(url, { mode: "cors" });
+      if (!res.ok) throw new Error(`HTTP ${res.status} saat memuat ${relPath}`);
+      return res.json();
+    }
+
+    async function fetchText(relPath) {
+      const url = resolveUrl(relPath);
+      const res = await fetch(url, { mode: "cors" });
+      if (!res.ok) throw new Error(`HTTP ${res.status} saat memuat ${relPath}`);
+      return res.text();
+    }
+
+    async function ensureRadar(mode) {
+      if (radarCache[mode]) return radarCache[mode];
+      const file = mode === "web" ? "data/radar_tkp_v3_web.json" : "data/radar_tkp_v3_cheatsheet.json";
+      radarCache[mode] = await fetchJson(file);
+      return radarCache[mode];
+    }
+
+    /* Global & Module Stats */
+    function updateGlobalSummary() {
+      let twkN = 0, twkOk = 0, tiuN = 0, tiuOk = 0, tkpN = 0, tkpSum = 0, wrongN = 0;
+      for (const a of Object.values(state.answered)) {
+        if (!a || typeof a !== "object") continue;
+        const st = String(a.st || "").toUpperCase();
+        if (typeof a.score === "number") {
+          tkpN++; tkpSum += a.score;
+          if (a.score < 5) wrongN++;
+        } else {
+          if (a.correct === false) wrongN++;
+          if (st === "TWK") { twkN++; if (a.correct) twkOk++; }
+          else if (st === "TIU") { tiuN++; if (a.correct) tiuOk++; }
+        }
+      }
+      // Fallback hitung subtes dari shard yang sudah di-cache bila entri lama belum punya field .st
+      if (twkN + tiuN + tkpN < Object.keys(state.answered).length && shardCache.size) {
+        let fTwkN = 0, fTwkOk = 0, fTiuN = 0, fTiuOk = 0, fTkpN = 0, fTkpSum = 0;
+        const seen = new Set();
+        for (const rows of shardCache.values()) {
+          for (const q of rows) {
+            if (seen.has(q.id)) continue;
+            const a = state.answered[q.id];
+            if (!a) continue;
+            seen.add(q.id);
+            const st = (a.st || q.st || "").toUpperCase();
+            if (typeof a.score === "number") { fTkpN++; fTkpSum += a.score; }
+            else if (st === "TWK") { fTwkN++; if (a.correct) fTwkOk++; }
+            else if (st === "TIU") { fTiuN++; if (a.correct) fTiuOk++; }
+          }
+        }
+        if (fTwkN > twkN) { twkN = fTwkN; twkOk = fTwkOk; }
+        if (fTiuN > tiuN) { tiuN = fTiuN; tiuOk = fTiuOk; }
+        if (fTkpN > tkpN) { tkpN = fTkpN; tkpSum = fTkpSum; }
+      }
+
+      document.getElementById("sumTwk").textContent = twkN ? `${Math.round((twkOk / twkN) * 100)}%` : "-";
+      document.getElementById("sumTwkSub").textContent = `${twkOk}/${twkN} benar`;
+      document.getElementById("sumTiu").textContent = tiuN ? `${Math.round((tiuOk / tiuN) * 100)}%` : "-";
+      document.getElementById("sumTiuSub").textContent = `${tiuOk}/${tiuN} benar`;
+      document.getElementById("sumTkp").textContent = tkpN ? `${(tkpSum / tkpN).toFixed(2)}` : "-";
+      document.getElementById("sumTkpSub").textContent = `${tkpN} soal (maks 5)`;
+      document.getElementById("sumWrong").textContent = wrongN.toLocaleString("id-ID");
+      document.getElementById("sumBmSub").textContent = `${Object.keys(state.bookmarks).length.toLocaleString("id-ID")} bookmark`;
+    }
+
+    function populateModules() {
+      if (!manifest) return;
+      const st = document.getElementById("stSelect").value;
+      const sel = document.getElementById("modSelect");
+      const prev = sel.value;
+      const mods = manifest.modules.filter((m) => st === "ALL" || m.subtes === st);
+      sel.innerHTML = mods.map((m) => {
+        const tag = m.source === "text_v1" ? "" : (m.has_image ? " [Figural · WebP]" : " [VLM]");
+        const dupInfo = m.dup_count ? ` (${m.unique_count} unik)` : "";
+        return `<option value="${esc(m.file)}">${esc(m.subtes)} · ${esc(m.sub_modul)}${tag} — ${m.count}${dupInfo}</option>`;
+      }).join("");
+      if (mods.some((m) => m.file === prev)) sel.value = prev;
+    }
+
+    async function loadModule(fileName) {
+      if (!manifest || !fileName) return;
+      activeMod = manifest.modules.find((m) => m.file === fileName);
+      if (!activeMod) return;
+      const card = document.getElementById("quizCard");
+      card.innerHTML = `<div class="empty">Memuat <b>${esc(activeMod.file)}</b> (${activeMod.kb} KB)...</div>`;
+      try {
+        const tasks = [];
+        if (!shardCache.has(fileName)) {
+          tasks.push(fetchJson("data/" + fileName).then((d) => shardCache.set(fileName, d)));
+        }
+        if (activeMod.subtes === "TKP" && !radarCache.cheatsheet) {
+          tasks.push(ensureRadar("cheatsheet").catch(() => null));
+        }
+        await Promise.all(tasks);
+        buildQueue();
+      } catch (err) {
+        stopTimer();
+        card.innerHTML = `<div class="empty"><b>Gagal memuat modul:</b><br />${esc(err.message)}<br /><br /><button type="button" class="primary" onclick="openSettings()">Periksa URL Data</button></div>`;
+      }
+    }
+
+    function buildQueue() {
+      if (!activeMod) return;
+      const raw = shardCache.get(activeMod.file) || [];
+      const hideDup = document.getElementById("chkHideDup").checked;
+      const mode = document.getElementById("modeSelect").value;
+      const shufQ = document.getElementById("chkShuffleQ").checked;
+      const kw = document.getElementById("modSearchInput").value.trim().toLowerCase();
+
+      const list = raw.filter((q) => {
+        if (hideDup && q.dup) return false;
+        const ans = state.answered[q.id];
+        if (mode === "unanswered" && ans) return false;
+        if (mode === "wrong" && !(ans && (ans.correct === false || (typeof ans.score === "number" && ans.score < 5)))) return false;
+        if (mode === "bookmarked" && !state.bookmarks[q.id]) return false;
+        if (kw) {
+          const hay = [q.q, q.sm, q.ct, Array.isArray(q.tg) ? q.tg.join(" ") : q.tg, q.id].join(" ").toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+      queue = shufQ ? shuffleArr(list) : list;
+      currentIdx = 0;
+      updateStats();
+      renderQuestion();
+    }
+
+    function updateStats() {
+      const raw = activeMod ? (shardCache.get(activeMod.file) || []) : [];
+      let nAns = 0, nOk = 0, tkpSum = 0, nTkp = 0;
+      for (const q of raw) {
+        const a = state.answered[q.id];
+        if (!a) continue;
+        nAns++;
+        if (typeof a.score === "number") { nTkp++; tkpSum += a.score; }
+        else if (a.correct) nOk++;
+      }
+      document.getElementById("stPos").textContent = queue.length ? `${currentIdx + 1} / ${queue.length}` : "0 / 0";
+      document.getElementById("stAns").textContent = `${nAns} / ${raw.length}`;
+      const accEl = document.getElementById("stAcc");
+      if (nTkp > 0) accEl.textContent = `${(tkpSum / nTkp).toFixed(2)} / 5`;
+      else if (nAns > 0) accEl.textContent = `${Math.round((nOk / nAns) * 100)}% (${nOk}/${nAns})`;
+      else accEl.textContent = "-";
+      document.getElementById("stSrcInfo").textContent = activeMod
+        ? `${activeMod.source} · ${activeMod.gz_kb} KB gz`
+        : "";
+      const pct = raw.length ? Math.round((nAns / raw.length) * 100) : 0;
+      document.getElementById("modProgressBar").style.width = `${pct}%`;
+      updateGlobalSummary();
+    }
+
+    function renderQuestion() {
+      const card = document.getElementById("quizCard");
+      if (!queue.length) {
+        stopTimer();
+        card.innerHTML = `<div class="empty">Tidak ada soal pada filter ini. Ubah <b>Filter Antrean</b> atau kata kunci pencarian.</div>`;
+        return;
+      }
+      const q = queue[currentIdx];
+      const ans = state.answered[q.id] || null;
+      const baseOpts = normalizeOptions(q);
+      const tkpMode = isTkpWeighted(q, baseOpts);
+      const key = getKey(q);
+
+      let ordered = baseOpts;
+      if (ans && Array.isArray(ans.optOrder) && ans.optOrder.length === baseOpts.length) {
+        const byLbl = new Map(baseOpts.map((o) => [o.l, o]));
+        const restored = ans.optOrder.map((l) => byLbl.get(l)).filter(Boolean);
+        if (restored.length === baseOpts.length) ordered = restored;
+      } else if (!ans && canShuffleOpts(q, baseOpts, activeMod)) {
+        ordered = shuffleArr(baseOpts);
+      }
+
+      currentWasShuffled = ordered.some((o, i) => baseOpts[i] && o.l !== baseOpts[i].l);
+      currentRenderedOpts = ordered.map((o, i) => ({
+        disp: String.fromCharCode(65 + i),
+        orig: o.l,
+        t: o.t,
+        score: tkpMode ? getOptionScore(q, o) : null,
+      }));
+
+      const isBm = Boolean(state.bookmarks[q.id]);
+      const badges = [
+        `<span class="badge">${esc(q.st || activeMod.subtes)}</span>`,
+        `<span class="badge">${esc(q.sm || activeMod.sub_modul)}</span>`,
+      ];
+      if (q.no !== undefined && q.no !== null) badges.push(`<span class="badge no">No. ${esc(q.no)}</span>`);
+      if (q.tg) {
+        const tags = Array.isArray(q.tg) ? q.tg : [q.tg];
+        tags.slice(0, 3).forEach((t) => { if (t) badges.push(`<span class="badge tag">#${esc(t)}</span>`); });
+      }
+      if (q.dup) badges.push(`<span class="badge dup" title="Duplikat dari: ${esc(q.dup)}">Duplikat</span>`);
+      if (currentWasShuffled) badges.push(`<span class="badge">Opsi diacak</span>`);
+      else if (activeMod.has_image) badges.push(`<span class="badge">Opsi tetap (Figural)</span>`);
+
+      let imgsHtml = "";
+      if (q.img && q.img.length) {
+        imgsHtml = q.img.map((wp, idx) => {
+          const url = resolveUrl(wp);
+          return `<figure class="img-figure">
+            <img src="${esc(url)}" alt="Gambar soal ${esc(q.no || q.id)}" loading="lazy" data-lb-src="${esc(url)}" data-lb-title="Soal ${esc(q.no || q.id)} (${idx + 1})" />
+            <figcaption>
+              <span>Klik gambar atau tekan <b>Z</b> untuk perbesar</span>
+              <span>· ${esc(q.src_file || activeMod.file)}${q.no ? ` · No. ${esc(q.no)}` : ""}</span>
+            </figcaption>
+          </figure>`;
+        }).join("");
+      }
+
+      let refImgHtml = "";
+      if (q.img_ref) {
+        const url = resolveUrl(q.img_ref);
+        refImgHtml = `<details style="margin:8px 0 14px;"><summary style="cursor:pointer;font-size:.82rem;color:var(--muted);font-weight:600;">Lihat scan halaman sumber</summary>
+          <figure class="img-figure"><img src="${esc(url)}" alt="Scan sumber soal ${esc(q.id)}" loading="lazy" data-lb-src="${esc(url)}" data-lb-title="Scan Sumber ${esc(q.id)}" /></figure></details>`;
+      }
+
+      const optsHtml = currentRenderedOpts.map((o, i) => {
+        let cls = "opt";
+        let scoreBadge = "";
+        if (ans) {
+          const picked = ans.choice === o.orig;
+          if (tkpMode) {
+            if (o.score === 5) cls += " is-tkp-5";
+            else if (o.score === 4) cls += " is-tkp-4";
+            else cls += " is-tkp-low";
+            if (picked && o.score < 5) cls += " is-wrong";
+            if (o.score !== null) scoreBadge = `<span class="score-pill">${picked ? "Pilihanmu · " : ""}${o.score} pts</span>`;
+          } else {
+            if (o.orig === key) cls += " is-correct";
+            else if (picked && o.orig !== key) cls += " is-wrong";
+            if (picked) scoreBadge = `<span class="score-pill">Pilihanmu</span>`;
+          }
+        }
+        const labelShow = (ans && currentWasShuffled) ? `${o.disp} (${o.orig})` : o.disp;
+        return `<button type="button" class="${cls}" ${ans ? "disabled" : ""} data-opt-idx="${i}">
+          <span class="lbl">${esc(labelShow)}</span>
+          <span class="txt">${esc(o.t)}</span>
+          ${scoreBadge}
+        </button>`;
+      }).join("");
+
+      const pbHtml = ans ? buildPbHtml(q, ans, tkpMode, key) : "";
+      const qClass = activeMod.pre_line ? "q-text pre-line" : "q-text";
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="badges">${badges.join("")}</div>
+          <div id="qHeaderActions" class="row-actions">
+            <button type="button" id="bmBtn" aria-pressed="${isBm}">${isBm ? "★ Disimpan" : "☆ Bookmark"}</button>
+            ${ans ? '<button type="button" id="retryBtn">Coba Ulang</button>' : ""}
+          </div>
+        </div>
+        <div class="${qClass}">${esc(q.q || q.pertanyaan || q.soal || "")}</div>
+        ${imgsHtml}
+        ${refImgHtml}
+        <div class="options" id="optsBox">${optsHtml}</div>
+        ${pbHtml}
+        <div class="nav-row">
+          <div class="row-actions">
+            <button type="button" id="prevBtn" ${currentIdx === 0 ? "disabled" : ""}>← Sebelumnya</button>
+            <button type="button" class="primary" id="nextBtn" ${currentIdx >= queue.length - 1 ? "disabled" : ""}>Berikutnya →</button>
+          </div>
+          <span class="hint-keys">A–E / 1–5 jawab · ←/→ navigasi · M bookmark · Z zoom · R ulang</span>
+        </div>
+      `;
+
+      // Attach clean image error handler (CORS / wrong URL feedback)
+      card.querySelectorAll("img[data-lb-src]").forEach((img) => {
+        img.addEventListener("error", () => {
+          const box = img.closest("figure");
+          if (box && !box.querySelector(".img-err")) {
+            const err = document.createElement("div");
+            err.className = "img-err";
+            err.innerHTML = `Gagal memuat gambar WebP (<code>${esc(img.getAttribute("src"))}</code>). Cek URL Cloudflare Pages dan header CORS <code>Access-Control-Allow-Origin: *</code>.`;
+            img.replaceWith(err);
+          }
+        }, { once: true });
+      });
+
+      card.querySelectorAll(".opt").forEach((btn) => {
+        btn.addEventListener("click", () => chooseOption(Number(btn.dataset.optIdx), q, tkpMode, key));
+      });
+      document.getElementById("bmBtn").addEventListener("click", () => toggleBookmark(q.id));
+      document.getElementById("prevBtn").addEventListener("click", () => goStep(-1));
+      document.getElementById("nextBtn").addEventListener("click", () => goStep(1));
+      const retryBtn = document.getElementById("retryBtn");
+      if (retryBtn) bindRetry(retryBtn, q.id);
+
+      renderMath(card);
+      if (ans) stopTimer(); else startTimer();
+    }
+
+    function goStep(delta) {
+      const next = currentIdx + delta;
+      if (next < 0 || next >= queue.length) return;
+      currentIdx = next;
+      updateStats();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bindRetry(btn, qid) {
+      btn.addEventListener("click", () => {
+        delete state.answered[qid];
+        saveState();
+        updateStats();
+        renderQuestion();
+      });
+    }
+
+    function chooseOption(idx, q, tkpMode, key) {
+      const opt = currentRenderedOpts[idx];
+      if (!opt) return;
+      const elapsedSec = Math.max(0, Math.round((Date.now() - qStartMs) / 1000));
+      const correct = tkpMode ? (opt.score === 5) : (opt.orig === key);
+      state.answered[q.id] = {
+        choice: opt.orig,
+        correct,
+        score: tkpMode ? opt.score : null,
+        st: (q.st || activeMod.subtes || "").toUpperCase(),
+        mod: activeMod ? activeMod.file : "",
+        optOrder: currentRenderedOpts.map((o) => o.orig),
+        sec: elapsedSec,
+        ts: Date.now(),
+      };
+      saveState();
+      stopTimer();
+      updateStats();
+      renderQuestionPreserveOpts(q, tkpMode, key);
+      announce(tkpMode ? `Skor TKP Anda ${opt.score} dari 5.` : (correct ? "Jawaban benar." : `Kurang tepat. Kunci jawaban ${key}.`));
+    }
+
+    function renderQuestionPreserveOpts(q, tkpMode, key) {
+      const ans = state.answered[q.id];
+      const optsBox = document.getElementById("optsBox");
+      if (!optsBox) return renderQuestion();
+      optsBox.querySelectorAll(".opt").forEach((btn, i) => {
+        const o = currentRenderedOpts[i];
+        const picked = ans.choice === o.orig;
+        btn.disabled = true;
+        if (currentWasShuffled) {
+          const lbl = btn.querySelector(".lbl");
+          if (lbl) lbl.textContent = `${o.disp} (${o.orig})`;
+        }
+        if (tkpMode) {
+          if (o.score === 5) btn.classList.add("is-tkp-5");
+          else if (o.score === 4) btn.classList.add("is-tkp-4");
+          else btn.classList.add("is-tkp-low");
+          if (picked && o.score < 5) btn.classList.add("is-wrong");
+          if (o.score !== null) {
+            const sp = document.createElement("span");
+            sp.className = "score-pill";
+            sp.textContent = `${picked ? "Pilihanmu · " : ""}${o.score} pts`;
+            btn.appendChild(sp);
+          }
+        } else {
+          if (o.orig === key) btn.classList.add("is-correct");
+          else if (picked && o.orig !== key) btn.classList.add("is-wrong");
+          if (picked) {
+            const sp = document.createElement("span");
+            sp.className = "score-pill";
+            sp.textContent = "Pilihanmu";
+            btn.appendChild(sp);
+          }
+        }
+      });
+
+      const actions = document.getElementById("qHeaderActions");
+      if (actions && !document.getElementById("retryBtn")) {
+        const rb = document.createElement("button");
+        rb.type = "button";
+        rb.id = "retryBtn";
+        rb.textContent = "Coba Ulang";
+        bindRetry(rb, q.id);
+        actions.appendChild(rb);
+      }
+
+      const existing = document.getElementById("pbBox");
+      if (existing) existing.remove();
+      optsBox.insertAdjacentHTML("afterend", buildPbHtml(q, ans, tkpMode, key));
+      renderMath(document.getElementById("pbBox"));
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarks[id]) delete state.bookmarks[id];
+      else state.bookmarks[id] = 1;
+      saveState();
+      updateGlobalSummary();
+      const bm = document.getElementById("bmBtn");
+      const active = Boolean(state.bookmarks[id]);
+      if (bm) {
+        bm.textContent = active ? "★ Disimpan" : "☆ Bookmark";
+        bm.setAttribute("aria-pressed", String(active));
+      }
+      showToast(active ? "Soal disimpan ke Bookmark" : "Bookmark dihapus");
+    }
+
+    /* Native <dialog> Lightbox Zoom & 2D Drag Pan */
+    const lbDlg = document.getElementById("lightboxDialog");
+    const lbStage = document.getElementById("lbStage");
+    const lbImg = document.getElementById("lbImg");
+
+    function updateLbTransform() {
+      lbImg.style.transform = `translate(${lbTx}px, ${lbTy}px) scale(${lbScale})`;
+      document.getElementById("lbPct").textContent = `${Math.round(lbScale * 100)}%`;
+    }
+    function resetLb() { lbScale = 1; lbTx = 0; lbTy = 0; updateLbTransform(); }
+
+    function openLightbox(src, title) {
+      lbImg.src = src;
+      lbImg.alt = title || "Pratinjau gambar soal";
+      document.getElementById("lbTitle").textContent = title || "Pratinjau Gambar Soal";
+      resetLb();
+      if (!lbDlg.open) lbDlg.showModal();
+    }
+
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest("img[data-lb-src]");
+      if (img) openLightbox(img.dataset.lbSrc, img.dataset.lbTitle);
+    });
+    document.getElementById("lbIn").addEventListener("click", () => { lbScale = Math.min(5, +(lbScale + 0.4).toFixed(2)); updateLbTransform(); });
+    document.getElementById("lbOut").addEventListener("click", () => { lbScale = Math.max(0.5, +(lbScale - 0.3).toFixed(2)); updateLbTransform(); });
+    document.getElementById("lbFit").addEventListener("click", resetLb);
+    document.getElementById("lbPct").addEventListener("click", resetLb);
+
+    lbStage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      lbScale = Math.min(5, Math.max(0.5, +(lbScale + delta).toFixed(2)));
+      if (lbScale === 1) { lbTx = 0; lbTy = 0; }
+      updateLbTransform();
+    }, { passive: false });
+    lbStage.addEventListener("dblclick", () => {
+      if (lbScale > 1.2) resetLb();
+      else { lbScale = 2.2; updateLbTransform(); }
+    });
+    lbStage.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      lbDragging = true;
+      lbStartX = e.clientX - lbTx;
+      lbStartY = e.clientY - lbTy;
+      lbStage.classList.add("dragging");
+      lbStage.setPointerCapture(e.pointerId);
+    });
+    lbStage.addEventListener("pointermove", (e) => {
+      if (!lbDragging) return;
+      lbTx = e.clientX - lbStartX;
+      lbTy = e.clientY - lbStartY;
+      updateLbTransform();
+    });
+    const endLbDrag = () => { lbDragging = false; lbStage.classList.remove("dragging"); };
+    lbStage.addEventListener("pointerup", endLbDrag);
+    lbStage.addEventListener("pointercancel", endLbDrag);
+
+    /* Radar TKP v3 Renderer (Cheatsheet & Web Model Stats) */
+    async function loadRadar(mode = activeRadarMode) {
+      activeRadarMode = mode;
+      const box = document.getElementById("radarContent");
+      box.className = "empty";
+      box.textContent = "Memuat Radar TKP v3...";
+      try {
+        await ensureRadar(mode);
+        renderRadar(document.getElementById("radarSearch").value.trim().toLowerCase());
+      } catch (err) {
+        box.textContent = "Gagal memuat Radar TKP v3: " + err.message;
+      }
+    }
+
+    function renderRadar(filter) {
+      const box = document.getElementById("radarContent");
+      const data = radarCache[activeRadarMode];
+      if (!data) { box.className = "empty"; box.textContent = "Data Radar TKP v3 belum tersedia."; return; }
+
+      const entries = Object.entries(data);
+      if (activeRadarMode === "cheatsheet") {
+        const filtered = entries.filter(([k, v]) => !filter || (k + " " + JSON.stringify(v)).toLowerCase().includes(filter));
+        if (!filtered.length) { box.className = "empty"; box.textContent = "Tidak ada kecocokan kata kunci."; return; }
+        box.className = "grid-cards";
+        box.innerHTML = filtered.map(([k, v]) =>
+          `<div class="mini-card"><h3>${esc(k)}</h3>${renderCheatsheetSubHtml(v)}</div>`
+        ).join("");
+      } else {
+        const cards = entries.map(([k, v]) => {
+          const termsObj = v && v.terms && typeof v.terms === "object" ? v.terms : {};
+          let termArr = Object.entries(termsObj).map(([term, meta]) => ({
+            term,
+            w: typeof meta === "object" ? Number(meta.w ?? 0) : Number(meta ?? 0),
+            idf: typeof meta === "object" && meta.idf !== undefined ? Number(meta.idf) : null,
+          }));
+          if (filter && !k.toLowerCase().includes(filter)) {
+            termArr = termArr.filter((t) => t.term.toLowerCase().includes(filter));
+            if (!termArr.length) return "";
+          }
+          const pos = termArr.filter((t) => t.w > 0).sort((a, b) => b.w - a.w).slice(0, 14);
+          const neg = termArr.filter((t) => t.w < 0).sort((a, b) => a.w - b.w).slice(0, 14);
+          const fmtPct = (n) => typeof n === "number" && Number.isFinite(n) ? `${(n * 100).toFixed(1)}%` : "-";
+          const renderChips = (arr, cls, lbl) => arr.length ? `<div><div class="term-group-title ${cls}">${lbl}</div><div class="term-chips">${
+            arr.map((t) => `<span class="tchip ${cls}"><b>${esc(t.term)}</b><span>${t.w > 0 ? "+" : ""}${t.w.toFixed(2)}${t.idf ? ` · idf:${t.idf.toFixed(1)}` : ""}</span></span>`).join("")
+          }</div></div>` : "";
+          return `<div class="mini-card">
+            <h3>${esc(k)}<span class="badge tag">${esc(v.n_soal ?? "-")} soal</span></h3>
+            <div class="radar-meta">
+              <span class="pill ok">CV Top-1 S5: ${fmtPct(v.cv_top1_s5_web250)}</span>
+              <span class="pill">CV Top-1 S4-5: ${fmtPct(v.cv_top1_45_web250)}</span>
+            </div>
+            ${renderChips(pos, "pos", "Bobot Positif Teratas")}
+            ${renderChips(neg, "neg", "Bobot Negatif Teratas")}
+          </div>`;
+        }).filter(Boolean);
+        if (!cards.length) { box.className = "empty"; box.textContent = "Tidak ada kecocokan kata kunci."; return; }
+        box.className = "grid-cards";
+        box.innerHTML = cards.join("");
+      }
+    }
+
+    /* XSS-safe Minimal Markdown Renderer */
+    function renderMd(md, filter) {
+      const blocks = filter
+        ? md.split(/\n{2,}/).filter((b) => b.toLowerCase().includes(filter)).join("\n\n")
+        : md;
+      let html = esc(blocks);
+      html = html.replace(/```[\s\S]*?```/g, (m) => `<pre>${m.replace(/^```[^\n]*\n?|```$/g, "")}</pre>`);
+      html = html.replace(/^### (.*)$/gm, "<h3>$1</h3>")
+        .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+        .replace(/^# (.*)$/gm, "<h1>$1</h1>")
+        .replace(/^&gt; (.*)$/gm, "<blockquote>$1</blockquote>")
+        .replace(/^---$/gm, "<hr/>")
+        .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+      html = html.replace(/(^\|.*\|\n?)+/gm, (tbl) => {
+        const rows = tbl.trim().split("\n").filter((r) => !/^\|[\s:|-]+\|$/.test(r.trim()));
+        if (!rows.length) return tbl;
+        return "<table>" + rows.map((r, ri) => {
+          const cells = r.trim().replace(/^\||\|$/g, "").split("|");
+          const tag = ri === 0 ? "th" : "td";
+          const scope = ri === 0 ? ' scope="col"' : "";
+          return "<tr>" + cells.map((c) => `<${tag}${scope}>${c.trim()}</${tag}>`).join("") + "</tr>";
+        }).join("") + "</table>";
+      });
+      html = html.replace(/\n/g, "<br/>");
+      return html || '<div class="empty">Tidak ada bagian yang cocok.</div>';
+    }
+
+    async function loadDoc(name) {
+      currentDocName = name;
+      const box = document.getElementById("docContent");
+      box.className = "md-view";
+      if (!docCache.has(name)) {
+        box.innerHTML = `<div class="empty">Memuat <b>${esc(name)}</b>...</div>`;
+        try {
+          docCache.set(name, await fetchText("data/" + name));
+        } catch (err) {
+          box.innerHTML = `<div class="empty">Gagal memuat ${esc(name)}: ${esc(err.message)}</div>`;
+          return;
+        }
+      }
+      box.innerHTML = renderMd(docCache.get(name), document.getElementById("docSearch").value.trim().toLowerCase());
+      renderMath(box);
+    }
+
+    /* Settings Dialog */
+    const settingsDlg = document.getElementById("settingsDialog");
+    function openSettings() {
+      document.getElementById("cfgBaseUrl").value = dataBaseUrl;
+      document.getElementById("chkDollarMath").checked = allowDollarMath;
+      const tm = getStoredTheme();
+      const radio = settingsDlg.querySelector(`input[name="themeMode"][value="${tm}"]`);
+      if (radio) radio.checked = true;
+      document.getElementById("connStatus").classList.add("hidden");
+      if (!settingsDlg.open) settingsDlg.showModal();
+    }
+    window.openSettings = openSettings;
+
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleQuickTheme);
+
+    document.getElementById("testConnBtn").addEventListener("click", async () => {
+      const box = document.getElementById("connStatus");
+      const candidate = normalizeBaseUrl(document.getElementById("cfgBaseUrl").value);
+      box.className = "conn-status";
+      box.textContent = "Menguji koneksi ke manifest.json...";
+      box.classList.remove("hidden");
+      const testUrl = candidate ? `${candidate}/data/manifest.json` : "data/manifest.json";
+      const t0 = performance.now();
+      try {
+        const res = await fetch(testUrl, { mode: "cors" });
+        const ms = Math.round(performance.now() - t0);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        box.className = "conn-status ok";
+        box.textContent = `OK (${ms} ms) — ${json.total_unique_questions?.toLocaleString("id-ID") || "?"} soal unik · ${json.modules?.length || 0} modul`;
+      } catch (err) {
+        box.className = "conn-status bad";
+        box.textContent = `Gagal terhubung ke ${testUrl}: ${err.message}. Pastikan URL benar & header CORS aktif.`;
+      }
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const newBase = normalizeBaseUrl(document.getElementById("cfgBaseUrl").value);
+      const checkedTheme = settingsDlg.querySelector('input[name="themeMode"]:checked');
+      if (checkedTheme) setThemePreference(checkedTheme.value);
+      allowDollarMath = document.getElementById("chkDollarMath").checked;
+      try {
+        localStorage.setItem(DOLLAR_MATH_KEY, allowDollarMath ? "1" : "0");
+        if (newBase) localStorage.setItem(BASE_URL_KEY, newBase);
+        else localStorage.removeItem(BASE_URL_KEY);
+      } catch {}
+      const urlChanged = newBase !== dataBaseUrl;
+      dataBaseUrl = newBase;
+      settingsDlg.close();
+      if (urlChanged || !manifest) {
+        shardCache.clear();
+        radarCache.cheatsheet = null;
+        radarCache.web = null;
+        docCache.clear();
+        manifest = null;
+        await boot();
+      } else {
+        renderQuestion();
+        showToast("Pengaturan disimpan");
+      }
+    });
+
+    /* Inline Setup Form */
+    document.getElementById("setupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("setupUrlInput");
+      const norm = normalizeBaseUrl(input.value);
+      if (!norm) return;
+      dataBaseUrl = norm;
+      try { localStorage.setItem(BASE_URL_KEY, norm); } catch {}
+      shardCache.clear();
+      radarCache.cheatsheet = null;
+      radarCache.web = null;
+      docCache.clear();
+      await boot();
+    });
+
+    /* Backup: Export / Import / Reset */
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const payload = { version: 1, exportedAt: new Date().toISOString(), ...state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `progres_skd2026_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast("Backup JSON diunduh");
+    });
+
+    document.getElementById("importTriggerBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+    document.getElementById("importFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const p = JSON.parse(await file.text());
+        if (!p || typeof p !== "object") throw new Error("Format tidak valid.");
+        const incomingAns = p.answered && typeof p.answered === "object" ? p.answered : {};
+        const incomingBm = p.bookmarks && typeof p.bookmarks === "object" ? p.bookmarks : {};
+        state.answered = { ...state.answered, ...incomingAns };
+        state.bookmarks = { ...state.bookmarks, ...incomingBm };
+        saveState();
+        updateStats();
+        renderQuestion();
+        showToast(`Impor berhasil (${Object.keys(incomingAns).length} jawaban digabung)`);
+      } catch (err) {
+        showToast("Gagal impor JSON: " + err.message);
+      }
+    });
+
+    document.getElementById("resetModBtn").addEventListener("click", () => {
+      if (!activeMod) return;
+      if (!confirm(`Hapus semua riwayat jawaban di modul ${activeMod.file}?`)) return;
+      for (const q of (shardCache.get(activeMod.file) || [])) delete state.answered[q.id];
+      saveState();
+      updateStats();
+      buildQueue();
+      showToast("Riwayat modul direset");
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("Hapus SEMUA riwayat jawaban dan bookmark di browser ini?")) return;
+      state = { answered: {}, bookmarks: {} };
+      saveState();
+      updateStats();
+      buildQueue();
+      settingsDlg.close();
+      showToast("Semua progres dihapus");
+    });
+
+    /* Tab Switching (Accessible tablist + arrow keys) */
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
+    function activateTab(btn) {
+      tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      const t = btn.dataset.tab;
+      ["quiz", "radar", "docs"].forEach((id) => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== t);
+      });
+      if (t === "radar" && manifest) loadRadar(activeRadarMode);
+      if (t === "docs" && manifest) loadDoc(currentDocName);
+    }
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => activateTab(btn));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const nxt = tabBtns[(idx + 1) % tabBtns.length];
+          nxt.focus(); activateTab(nxt);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prv = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+          prv.focus(); activateTab(prv);
+        }
+      });
+    });
+
+    document.querySelectorAll("#tab-radar button[data-radar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tab-radar button[data-radar]").forEach((b) => b.classList.remove("primary"));
+        btn.classList.add("primary");
+        loadRadar(btn.dataset.radar);
+      });
+    });
+
+    document.querySelectorAll("#tab-docs button[data-doc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tab-docs button[data-doc]").forEach((b) => b.classList.remove("primary"));
+        btn.classList.add("primary");
+        loadDoc(btn.dataset.doc);
+      });
+    });
+
+    document.getElementById("docSearch").addEventListener("input", (e) => {
+      const raw = docCache.get(currentDocName);
+      if (!raw) return;
+      const box = document.getElementById("docContent");
+      box.innerHTML = renderMd(raw, e.target.value.trim().toLowerCase());
+      renderMath(box);
+    });
+    document.getElementById("radarSearch").addEventListener("input", (e) => renderRadar(e.target.value.trim().toLowerCase()));
+
+    document.getElementById("stSelect").addEventListener("change", () => {
+      populateModules();
+      loadModule(document.getElementById("modSelect").value);
+    });
+    document.getElementById("modSelect").addEventListener("change", (e) => loadModule(e.target.value));
+    ["modeSelect", "chkHideDup", "chkShuffleQ", "chkShuffleO"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", buildQueue);
+    });
+    document.getElementById("modSearchInput").addEventListener("input", () => buildQueue());
+
+    document.getElementById("jumpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!queue.length) return;
+      const n = parseInt(document.getElementById("jumpInput").value, 10);
+      if (!Number.isFinite(n)) return;
+      currentIdx = Math.min(queue.length - 1, Math.max(0, n - 1));
+      updateStats();
+      renderQuestion();
+    });
+
+    /* Global Keyboard Shortcuts */
+    document.addEventListener("keydown", (e) => {
+      if (lbDlg.open || settingsDlg.open) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+      if (document.getElementById("tab-quiz").classList.contains("hidden") || !queue.length) return;
+      const q = queue[currentIdx];
+      const lower = e.key.toLowerCase();
+      if (e.key === "ArrowRight") { goStep(1); }
+      else if (e.key === "ArrowLeft") { goStep(-1); }
+      else if (lower === "m") toggleBookmark(q.id);
+      else if (lower === "z" && q.img && q.img.length) openLightbox(resolveUrl(q.img[0]), `Soal ${q.no || q.id}`);
+      else if (lower === "r" && state.answered[q.id]) {
+        delete state.answered[q.id];
+        saveState(); updateStats(); renderQuestion();
+      } else if (!state.answered[q.id]) {
+        const idxMap = { a: 0, b: 1, c: 2, d: 3, e: 4, "1": 0, "2": 1, "3": 2, "4": 3, "5": 4 };
+        if (idxMap[lower] !== undefined) {
+          const btn = document.querySelector(`.opt[data-opt-idx="${idxMap[lower]}"]`);
+          if (btn && !btn.disabled) btn.click();
+        }
+      }
+    });
+
+    /* Bootstrap */
+    async function boot() {
+      const pill = document.getElementById("manifestPill");
+      const banner = document.getElementById("setupBanner");
+      const errMsg = document.getElementById("setupErrMsg");
+      const card = document.getElementById("quizCard");
+      document.getElementById("setupUrlInput").value = dataBaseUrl;
+
+      updateGlobalSummary();
+      pill.textContent = "Menghubungkan...";
+      pill.className = "pill";
+
+      try {
+        // Jika dibuka di file:// tanpa URL CDN, langsung minta pengguna isi base URL
+        if (!dataBaseUrl && location.protocol === "file:") {
+          throw new Error("Masukkan URL Cloudflare Pages / Netlify karena aplikasi dibuka dari file lokal.");
+        }
+        manifest = await fetchJson("data/manifest.json");
+        banner.classList.add("hidden");
+        errMsg.classList.add("hidden");
+        pill.textContent = `${manifest.total_unique_questions.toLocaleString("id-ID")} soal unik · ${manifest.modules.length} modul`;
+        pill.className = "pill ok";
+        populateModules();
+        if (manifest.modules.length) await loadModule(document.getElementById("modSelect").value);
+      } catch (err) {
+        manifest = null;
+        pill.textContent = "Belum terhubung";
+        pill.className = "pill warn";
+        banner.classList.remove("hidden");
+        errMsg.textContent = `Detail: ${err.message}`;
+        errMsg.classList.remove("hidden");
+        stopTimer();
+        card.innerHTML = `<div class="empty">Aplikasi siap digunakan. Masukkan URL publik Cloudflare Pages / Netlify pada panel biru di atas untuk memuat <code>manifest.json</code> dan shard soal.</div>`;
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
